@@ -33,7 +33,7 @@
 #include <vlc_plugin.h>
 #include <vlc_mouse.h>
 #include "filter_picture.h"
-#include "vt_utils.h"
+#include "codec/vt_utils.h"
 
 #include <CoreImage/CIContext.h>
 #include <CoreImage/CIImage.h>

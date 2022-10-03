@@ -311,12 +311,14 @@ viewForSupplementaryElementOfKind:(NSCollectionViewSupplementaryElementKind)kind
                atIndexPath:(NSIndexPath *)indexPath
 {
     NSAssert([kind compare:NSCollectionElementKindSectionHeader] == NSOrderedSame, @"View request for non-existing footer.");
+    if(![_mediaSources count])
+        return nil;
 
     VLCLibraryCollectionViewSupplementaryElementView *labelView = [collectionView makeSupplementaryViewOfKind:kind
                                                                                                withIdentifier:VLCLibrarySupplementaryElementViewIdentifier
                                                                                                  forIndexPath:indexPath];
     
-    labelView.stringValue = _mediaSources[indexPath.section].mediaSourceDescription;
+    labelView.stringValue = [_mediaSources count] ? _mediaSources[indexPath.section].mediaSourceDescription : @"Empty _mediaSources";
 
     return labelView;
 }

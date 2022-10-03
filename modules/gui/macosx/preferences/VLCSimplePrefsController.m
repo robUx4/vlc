@@ -659,7 +659,7 @@ create_toolbar_item(NSString *itemIdent, NSString *name, NSString *desc, NSStrin
     [_intf_enableluahttpCheckbox setState: httpEnabled ? NSOnState : NSOffState];
     _intf_luahttppwdTextField.enabled = httpEnabled;
 
-    [self setupField:_intf_luahttppwdTextField forOption: "http-password"];
+    //[self setupField:_intf_luahttppwdTextField forOption: "http-password"];
 
     /******************
      * audio settings *
@@ -754,7 +754,7 @@ create_toolbar_item(NSString *itemIdent, NSString *name, NSString *desc, NSStrin
     [self setupButton:_input_hardwareAccelerationCheckbox forBoolValue: "videotoolbox"];
     [self setupButton:_input_fastSeekCheckbox forBoolValue: "input-fast-seek"];
     [self setupButton:_input_aviPopup forIntList: "avi-index"];
-    [self setupButton:_input_skipLoopPopup forIntList: "avcodec-skiploopfilter"];
+    //[self setupButton:_input_skipLoopPopup forIntList: "avcodec-skiploopfilter"];
 
     [_input_cachelevelPopup removeAllItems];
     NSMenuItem *item = [[_input_cachelevelPopup menu] addItemWithTitle:_NS("Custom") action:nil keyEquivalent:@""];
@@ -798,18 +798,18 @@ create_toolbar_item(NSString *itemIdent, NSString *name, NSString *desc, NSStrin
     [self setupButton:_osd_encodingPopup forStringList: "subsdec-encoding"];
     [self setupField:_osd_langTextField forOption: "sub-language" ];
 
-    [self setupField:_osd_fontTextField forOption: "freetype-font"];
-    [self setupButton:_osd_font_colorPopup forIntList: "freetype-color"];
+    //[self setupField:_osd_fontTextField forOption: "freetype-font"];
+    //[self setupButton:_osd_font_colorPopup forIntList: "freetype-color"];
     _osd_font_sizeSlider.intValue = (int)config_GetInt("sub-text-scale");
     [_osd_font_sizeTextField setStringValue: [NSString stringWithFormat:@"%.2fx", _osd_font_sizeSlider.intValue / 100.]];
-    i = config_GetInt("freetype-opacity") * 100.0 / 255.0 + 0.5;
+    //i = config_GetInt("freetype-opacity") * 100.0 / 255.0 + 0.5;
     [_osd_opacityTextField setIntValue: i];
     [_osd_opacitySlider setIntValue: i];
     [_osd_opacitySlider setToolTip: NSTR(config_GetLabel("freetype-opacity"))];
     [_osd_opacityTextField setToolTip: [_osd_opacitySlider toolTip]];
-    [self setupButton:_osd_forceboldCheckbox forBoolValue: "freetype-bold"];
-    [self setupButton:_osd_outline_colorPopup forIntList: "freetype-outline-color"];
-    [self setupButton:_osd_outline_thicknessPopup forIntList: "freetype-outline-thickness"];
+    //[self setupButton:_osd_forceboldCheckbox forBoolValue: "freetype-bold"];
+    //[self setupButton:_osd_outline_colorPopup forIntList: "freetype-outline-color"];
+    //[self setupButton:_osd_outline_thicknessPopup forIntList: "freetype-outline-thickness"];
 
     /********************
      * hotkeys settings *
