@@ -250,6 +250,15 @@ int main(int i_argc, const char *ppsz_argv[])
      * for example -psn_0_9306113 */
     if (i_argc >= 1 && !strncmp(*ppsz_argv, "-psn" , 4))
         ppsz_argv++, i_argc--;
+    
+    /* When VLC.app is run from Xcode, the default scheme option
+     * "Document Versions [x] Allow debugging when browsing versions"
+     * is enabled, and the 2nd and 3rd args are `-NSDocumentRevisionsDebugMode YES`
+     * This can maunally be disabled by editting the scheme options. */
+    if (i_argc >= 2 && !strncmp(*ppsz_argv, "-NSDocumentRevisionsDebugMode", 29)) {
+        ppsz_argv += 2;
+        i_argc -= 2;
+    }
 
     memcpy (argv + argc, ppsz_argv, i_argc * sizeof(*argv));
     argc += i_argc;

@@ -1,0 +1,603 @@
+#include <stddef.h>
+#define VLC_ENTRY_FUNC(funcname)int funcname(int (*)(void *, void *, int, ...), void *)
+VLC_ENTRY_FUNC(vlc_entry__access_amt);
+VLC_ENTRY_FUNC(vlc_entry__access_avaudiocapture);
+VLC_ENTRY_FUNC(vlc_entry__access_avcapture);
+VLC_ENTRY_FUNC(vlc_entry__access_cdda);
+VLC_ENTRY_FUNC(vlc_entry__access_concat);
+VLC_ENTRY_FUNC(vlc_entry__access_data);
+VLC_ENTRY_FUNC(vlc_entry__access_fs);
+VLC_ENTRY_FUNC(vlc_entry__access_ftp);
+VLC_ENTRY_FUNC(vlc_entry__access_gopher);
+VLC_ENTRY_FUNC(vlc_entry__access_http);
+VLC_ENTRY_FUNC(vlc_entry__access_http_access);
+VLC_ENTRY_FUNC(vlc_entry__access_idummy);
+VLC_ENTRY_FUNC(vlc_entry__access_imem);
+VLC_ENTRY_FUNC(vlc_entry__access_imem_access);
+VLC_ENTRY_FUNC(vlc_entry__access_mms_mms);
+VLC_ENTRY_FUNC(vlc_entry__access_output_dummy);
+VLC_ENTRY_FUNC(vlc_entry__access_output_file);
+VLC_ENTRY_FUNC(vlc_entry__access_output_http);
+VLC_ENTRY_FUNC(vlc_entry__access_output_http_put);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_ac3);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_h264);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_mpeg12);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_opus);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_pcm);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_raw);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_rtp);
+VLC_ENTRY_FUNC(vlc_entry__access_rtp_xiph);
+VLC_ENTRY_FUNC(vlc_entry__access_satip);
+VLC_ENTRY_FUNC(vlc_entry__access_screen_screen);
+VLC_ENTRY_FUNC(vlc_entry__access_sdp);
+VLC_ENTRY_FUNC(vlc_entry__access_shm);
+VLC_ENTRY_FUNC(vlc_entry__access_tcp);
+VLC_ENTRY_FUNC(vlc_entry__access_timecode);
+VLC_ENTRY_FUNC(vlc_entry__access_udp);
+VLC_ENTRY_FUNC(vlc_entry__access_vcd_vcd);
+VLC_ENTRY_FUNC(vlc_entry__access_vdr);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_audiobargraph_a);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_center);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_channel_mixer_dolby);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_channel_mixer_headphone);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_channel_mixer_mono);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_channel_mixer_remap);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_channel_mixer_simple);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_channel_mixer_trivial);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_chorus_flanger);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_compressor);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_converter_format);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_converter_tospdif);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_equalizer);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_gain);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_karaoke);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_normvol);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_param_eq);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_resampler_ugly);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_scaletempo);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_spatializer_spatializer);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_stereo_pan);
+VLC_ENTRY_FUNC(vlc_entry__audio_filter_stereo_widen);
+VLC_ENTRY_FUNC(vlc_entry__audio_mixer_float);
+VLC_ENTRY_FUNC(vlc_entry__audio_mixer_integer);
+VLC_ENTRY_FUNC(vlc_entry__audio_output_adummy);
+VLC_ENTRY_FUNC(vlc_entry__audio_output_amem);
+VLC_ENTRY_FUNC(vlc_entry__audio_output_auhal);
+VLC_ENTRY_FUNC(vlc_entry__audio_output_file);
+VLC_ENTRY_FUNC(vlc_entry__codec_adpcm);
+VLC_ENTRY_FUNC(vlc_entry__codec_aes3);
+VLC_ENTRY_FUNC(vlc_entry__codec_araw);
+VLC_ENTRY_FUNC(vlc_entry__codec_audiotoolbox_midi);
+VLC_ENTRY_FUNC(vlc_entry__codec_cc);
+VLC_ENTRY_FUNC(vlc_entry__codec_cdg);
+VLC_ENTRY_FUNC(vlc_entry__codec_cvdsub);
+VLC_ENTRY_FUNC(vlc_entry__codec_ddummy);
+VLC_ENTRY_FUNC(vlc_entry__codec_dvbsub);
+VLC_ENTRY_FUNC(vlc_entry__codec_edummy);
+VLC_ENTRY_FUNC(vlc_entry__codec_g711);
+VLC_ENTRY_FUNC(vlc_entry__codec_hxxx_helper_testdec);
+VLC_ENTRY_FUNC(vlc_entry__codec_lpcm);
+VLC_ENTRY_FUNC(vlc_entry__codec_rawvideo);
+VLC_ENTRY_FUNC(vlc_entry__codec_rtp_rawvid);
+VLC_ENTRY_FUNC(vlc_entry__codec_rtpvideo);
+VLC_ENTRY_FUNC(vlc_entry__codec_scte18);
+VLC_ENTRY_FUNC(vlc_entry__codec_scte27);
+VLC_ENTRY_FUNC(vlc_entry__codec_spdif);
+VLC_ENTRY_FUNC(vlc_entry__codec_spudec_spudec);
+VLC_ENTRY_FUNC(vlc_entry__codec_stl);
+VLC_ENTRY_FUNC(vlc_entry__codec_subsdec);
+VLC_ENTRY_FUNC(vlc_entry__codec_substx3g);
+VLC_ENTRY_FUNC(vlc_entry__codec_subsusf);
+VLC_ENTRY_FUNC(vlc_entry__codec_svcdsub);
+VLC_ENTRY_FUNC(vlc_entry__codec_t140);
+VLC_ENTRY_FUNC(vlc_entry__codec_telx);
+VLC_ENTRY_FUNC(vlc_entry__codec_textst);
+VLC_ENTRY_FUNC(vlc_entry__codec_ttml_ttml);
+VLC_ENTRY_FUNC(vlc_entry__codec_uleaddvaudio);
+VLC_ENTRY_FUNC(vlc_entry__codec_videotoolbox);
+VLC_ENTRY_FUNC(vlc_entry__codec_webvtt_webvtt);
+VLC_ENTRY_FUNC(vlc_entry__control_cli_cli);
+VLC_ENTRY_FUNC(vlc_entry__control_dummy);
+VLC_ENTRY_FUNC(vlc_entry__control_gestures);
+VLC_ENTRY_FUNC(vlc_entry__control_hotkeys);
+VLC_ENTRY_FUNC(vlc_entry__core);
+VLC_ENTRY_FUNC(vlc_entry__demux_adaptive_adaptive);
+VLC_ENTRY_FUNC(vlc_entry__demux_aiff);
+VLC_ENTRY_FUNC(vlc_entry__demux_asf_asf);
+VLC_ENTRY_FUNC(vlc_entry__demux_au);
+VLC_ENTRY_FUNC(vlc_entry__demux_avi_avi);
+VLC_ENTRY_FUNC(vlc_entry__demux_caf);
+VLC_ENTRY_FUNC(vlc_entry__demux_cdg);
+VLC_ENTRY_FUNC(vlc_entry__demux_demuxdump);
+VLC_ENTRY_FUNC(vlc_entry__demux_directory);
+VLC_ENTRY_FUNC(vlc_entry__demux_dmxmus);
+VLC_ENTRY_FUNC(vlc_entry__demux_filter_noseek);
+VLC_ENTRY_FUNC(vlc_entry__demux_flac);
+VLC_ENTRY_FUNC(vlc_entry__demux_hx);
+VLC_ENTRY_FUNC(vlc_entry__demux_image);
+VLC_ENTRY_FUNC(vlc_entry__demux_mjpeg);
+VLC_ENTRY_FUNC(vlc_entry__demux_mock);
+VLC_ENTRY_FUNC(vlc_entry__demux_mp4_mp4);
+VLC_ENTRY_FUNC(vlc_entry__demux_mpeg_es);
+VLC_ENTRY_FUNC(vlc_entry__demux_mpeg_h26x);
+VLC_ENTRY_FUNC(vlc_entry__demux_mpeg_mpgv);
+VLC_ENTRY_FUNC(vlc_entry__demux_mpeg_ps);
+VLC_ENTRY_FUNC(vlc_entry__demux_nsv);
+VLC_ENTRY_FUNC(vlc_entry__demux_nuv);
+VLC_ENTRY_FUNC(vlc_entry__demux_playlist_playlist);
+VLC_ENTRY_FUNC(vlc_entry__demux_pva);
+VLC_ENTRY_FUNC(vlc_entry__demux_rawaud);
+VLC_ENTRY_FUNC(vlc_entry__demux_rawdv);
+VLC_ENTRY_FUNC(vlc_entry__demux_rawvid);
+VLC_ENTRY_FUNC(vlc_entry__demux_smf);
+VLC_ENTRY_FUNC(vlc_entry__demux_stl);
+VLC_ENTRY_FUNC(vlc_entry__demux_subtitle);
+VLC_ENTRY_FUNC(vlc_entry__demux_tta);
+VLC_ENTRY_FUNC(vlc_entry__demux_ty);
+VLC_ENTRY_FUNC(vlc_entry__demux_vc1);
+VLC_ENTRY_FUNC(vlc_entry__demux_vobsub);
+VLC_ENTRY_FUNC(vlc_entry__demux_voc);
+VLC_ENTRY_FUNC(vlc_entry__demux_wav);
+VLC_ENTRY_FUNC(vlc_entry__demux_xa);
+VLC_ENTRY_FUNC(vlc_entry__demux_ytdl);
+VLC_ENTRY_FUNC(vlc_entry__gui_macosx);
+VLC_ENTRY_FUNC(vlc_entry__gui_ncurses);
+VLC_ENTRY_FUNC(vlc_entry__isa_aarch64_simd_deinterlace);
+VLC_ENTRY_FUNC(vlc_entry__isa_aarch64_sve_deinterlace);
+VLC_ENTRY_FUNC(vlc_entry__keystore_file);
+VLC_ENTRY_FUNC(vlc_entry__keystore_keychain);
+VLC_ENTRY_FUNC(vlc_entry__keystore_memory);
+VLC_ENTRY_FUNC(vlc_entry__logger_console);
+VLC_ENTRY_FUNC(vlc_entry__logger_file);
+VLC_ENTRY_FUNC(vlc_entry__logger_json);
+VLC_ENTRY_FUNC(vlc_entry__logger_syslog);
+VLC_ENTRY_FUNC(vlc_entry__meta_engine_folder);
+VLC_ENTRY_FUNC(vlc_entry__misc_addons_fsstorage);
+VLC_ENTRY_FUNC(vlc_entry__misc_addons_vorepository);
+VLC_ENTRY_FUNC(vlc_entry__misc_audioscrobbler);
+VLC_ENTRY_FUNC(vlc_entry__misc_fingerprinter);
+VLC_ENTRY_FUNC(vlc_entry__misc_inhibit_iokit_inhibit);
+VLC_ENTRY_FUNC(vlc_entry__misc_playlist_export);
+VLC_ENTRY_FUNC(vlc_entry__misc_securetransport);
+VLC_ENTRY_FUNC(vlc_entry__misc_stats);
+VLC_ENTRY_FUNC(vlc_entry__misc_xml_libxml);
+VLC_ENTRY_FUNC(vlc_entry__mux_asf);
+VLC_ENTRY_FUNC(vlc_entry__mux_avi);
+VLC_ENTRY_FUNC(vlc_entry__mux_dummy);
+VLC_ENTRY_FUNC(vlc_entry__mux_mp4_mp4);
+VLC_ENTRY_FUNC(vlc_entry__mux_mpeg_ps);
+VLC_ENTRY_FUNC(vlc_entry__mux_mpjpeg);
+VLC_ENTRY_FUNC(vlc_entry__mux_wav);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_a52);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_av1);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_copy);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_dts);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_flac);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_h264);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_hevc);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_mjpeg);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_mlp);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_mpeg4audio);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_mpeg4video);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_mpegaudio);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_mpegvideo);
+VLC_ENTRY_FUNC(vlc_entry__packetizer_vc1);
+VLC_ENTRY_FUNC(vlc_entry__services_discovery_bonjour);
+VLC_ENTRY_FUNC(vlc_entry__services_discovery_podcast);
+VLC_ENTRY_FUNC(vlc_entry__services_discovery_sap);
+VLC_ENTRY_FUNC(vlc_entry__spu_audiobargraph_v);
+VLC_ENTRY_FUNC(vlc_entry__spu_dynamicoverlay_dynamicoverlay);
+VLC_ENTRY_FUNC(vlc_entry__spu_logo);
+VLC_ENTRY_FUNC(vlc_entry__spu_marq);
+VLC_ENTRY_FUNC(vlc_entry__spu_mosaic);
+VLC_ENTRY_FUNC(vlc_entry__spu_rss);
+VLC_ENTRY_FUNC(vlc_entry__spu_subsdelay);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_adf);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_cache_block);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_cache_read);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_decomp);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_hds_hds);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_inflate);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_prefetch);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_record);
+VLC_ENTRY_FUNC(vlc_entry__stream_filter_skiptags);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_autodel);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_bridge);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_cycle);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_delay);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_display);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_dummy);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_duplicate);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_es);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_gather);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_mosaic_bridge);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_record);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_rtp);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_setid);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_smem);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_standard);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_stats);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_transcode_transcode);
+VLC_ENTRY_FUNC(vlc_entry__stream_out_udp);
+VLC_ENTRY_FUNC(vlc_entry__text_renderer_nsspeechsynthesizer);
+VLC_ENTRY_FUNC(vlc_entry__text_renderer_tdummy);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_chain);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_cvpx);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_grey_yuv);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_i420_nv12);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_i420_rgb);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_i420_yuy2);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_i422_i420);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_i422_yuy2);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_orient);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_rv32);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_yuvp);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_yuy2_i420);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_yuy2_i422);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_adjust);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_alphamask);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_anaglyph);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_antiflicker);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_ball);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_blend);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_blendbench);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_bluescreen);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_canvas);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_ci_filters);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_colorthres);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_croppadd);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_deinterlace_deinterlace);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_deinterlace_glblend);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_edgedetection);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_erase);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_extract);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_formatcrop);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_fps);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_freeze);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_gaussianblur);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_gradfun);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_gradient);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_grain);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_hqdn3d);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_invert);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_magnify);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_mirror);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_motionblur);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_motiondetect);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_oldmovie);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_opengl);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_posterize);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_psychedelic);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_puzzle_puzzle);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_ripple);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_rotate);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_scale);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_scene);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_sepia);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_sharpen);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_transform);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_vhs);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_wave);
+VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCCVOpenGLProvider);
+VLC_ENTRY_FUNC(vlc_entry__video_output_caopengllayer);
+VLC_ENTRY_FUNC(vlc_entry__video_output_flaschen);
+VLC_ENTRY_FUNC(vlc_entry__video_output_macosx);
+VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_display);
+VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_filter_draw);
+VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_filter_mock);
+VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_interop_cvpx);
+VLC_ENTRY_FUNC(vlc_entry__video_output_splitter);
+VLC_ENTRY_FUNC(vlc_entry__video_output_vdummy);
+VLC_ENTRY_FUNC(vlc_entry__video_output_vgl);
+VLC_ENTRY_FUNC(vlc_entry__video_output_vmem);
+VLC_ENTRY_FUNC(vlc_entry__video_output_wdummy);
+VLC_ENTRY_FUNC(vlc_entry__video_output_wextern);
+VLC_ENTRY_FUNC(vlc_entry__video_output_window_macosx);
+VLC_ENTRY_FUNC(vlc_entry__video_output_yuv);
+VLC_ENTRY_FUNC(vlc_entry__video_splitter_clone);
+VLC_ENTRY_FUNC(vlc_entry__video_splitter_wall);
+VLC_ENTRY_FUNC(vlc_entry__visualization_visual_visual);
+
+const void *vlc_static_modules[] = {
+
+    vlc_entry__access_amt,
+    vlc_entry__access_avaudiocapture,
+    vlc_entry__access_avcapture,
+    vlc_entry__access_cdda,
+    vlc_entry__access_concat,
+    vlc_entry__access_data,
+    vlc_entry__access_fs,
+    vlc_entry__access_ftp,
+    vlc_entry__access_gopher,
+    vlc_entry__access_http,
+    vlc_entry__access_http_access,
+    vlc_entry__access_idummy,
+    vlc_entry__access_imem,
+    vlc_entry__access_imem_access,
+    vlc_entry__access_mms_mms,
+    vlc_entry__access_output_dummy,
+    vlc_entry__access_output_file,
+    vlc_entry__access_output_http,
+    vlc_entry__access_output_http_put,
+    vlc_entry__access_rtp_ac3,
+    vlc_entry__access_rtp_h264,
+    vlc_entry__access_rtp_mpeg12,
+    vlc_entry__access_rtp_opus,
+    vlc_entry__access_rtp_pcm,
+    vlc_entry__access_rtp_raw,
+    vlc_entry__access_rtp_rtp,
+    vlc_entry__access_rtp_xiph,
+    vlc_entry__access_satip,
+    vlc_entry__access_screen_screen,
+    vlc_entry__access_sdp,
+    vlc_entry__access_shm,
+    vlc_entry__access_tcp,
+    vlc_entry__access_timecode,
+    vlc_entry__access_udp,
+    vlc_entry__access_vcd_vcd,
+    vlc_entry__access_vdr,
+    vlc_entry__audio_filter_audiobargraph_a,
+    vlc_entry__audio_filter_center,
+    vlc_entry__audio_filter_channel_mixer_dolby,
+    vlc_entry__audio_filter_channel_mixer_headphone,
+    vlc_entry__audio_filter_channel_mixer_mono,
+    vlc_entry__audio_filter_channel_mixer_remap,
+    vlc_entry__audio_filter_channel_mixer_simple,
+    vlc_entry__audio_filter_channel_mixer_trivial,
+    vlc_entry__audio_filter_chorus_flanger,
+    vlc_entry__audio_filter_compressor,
+    vlc_entry__audio_filter_converter_format,
+    vlc_entry__audio_filter_converter_tospdif,
+    vlc_entry__audio_filter_equalizer,
+    vlc_entry__audio_filter_gain,
+    vlc_entry__audio_filter_karaoke,
+    vlc_entry__audio_filter_normvol,
+    vlc_entry__audio_filter_param_eq,
+    vlc_entry__audio_filter_resampler_ugly,
+    vlc_entry__audio_filter_scaletempo,
+    vlc_entry__audio_filter_spatializer_spatializer,
+    vlc_entry__audio_filter_stereo_pan,
+    vlc_entry__audio_filter_stereo_widen,
+    vlc_entry__audio_mixer_float,
+    vlc_entry__audio_mixer_integer,
+    vlc_entry__audio_output_adummy,
+    vlc_entry__audio_output_amem,
+    vlc_entry__audio_output_auhal,
+    vlc_entry__audio_output_file,
+    vlc_entry__codec_adpcm,
+    vlc_entry__codec_aes3,
+    vlc_entry__codec_araw,
+    vlc_entry__codec_audiotoolbox_midi,
+    vlc_entry__codec_cc,
+    vlc_entry__codec_cdg,
+    vlc_entry__codec_cvdsub,
+    vlc_entry__codec_ddummy,
+    vlc_entry__codec_dvbsub,
+    vlc_entry__codec_edummy,
+    vlc_entry__codec_g711,
+    vlc_entry__codec_hxxx_helper_testdec,
+    vlc_entry__codec_lpcm,
+    vlc_entry__codec_rawvideo,
+    vlc_entry__codec_rtp_rawvid,
+    vlc_entry__codec_rtpvideo,
+    vlc_entry__codec_scte18,
+    vlc_entry__codec_scte27,
+    vlc_entry__codec_spdif,
+    vlc_entry__codec_spudec_spudec,
+    vlc_entry__codec_stl,
+    vlc_entry__codec_subsdec,
+    vlc_entry__codec_substx3g,
+    vlc_entry__codec_subsusf,
+    vlc_entry__codec_svcdsub,
+    vlc_entry__codec_t140,
+    vlc_entry__codec_telx,
+    vlc_entry__codec_textst,
+    vlc_entry__codec_ttml_ttml,
+    vlc_entry__codec_uleaddvaudio,
+    vlc_entry__codec_videotoolbox,
+    vlc_entry__codec_webvtt_webvtt,
+    vlc_entry__control_cli_cli,
+    vlc_entry__control_dummy,
+    vlc_entry__control_gestures,
+    vlc_entry__control_hotkeys,
+    vlc_entry__core,
+    vlc_entry__demux_adaptive_adaptive,
+    vlc_entry__demux_aiff,
+    vlc_entry__demux_asf_asf,
+    vlc_entry__demux_au,
+    vlc_entry__demux_avi_avi,
+    vlc_entry__demux_caf,
+    vlc_entry__demux_cdg,
+    vlc_entry__demux_demuxdump,
+    vlc_entry__demux_directory,
+    vlc_entry__demux_dmxmus,
+    vlc_entry__demux_filter_noseek,
+    vlc_entry__demux_flac,
+    vlc_entry__demux_hx,
+    vlc_entry__demux_image,
+    vlc_entry__demux_mjpeg,
+    vlc_entry__demux_mock,
+    vlc_entry__demux_mp4_mp4,
+    vlc_entry__demux_mpeg_es,
+    vlc_entry__demux_mpeg_h26x,
+    vlc_entry__demux_mpeg_mpgv,
+    vlc_entry__demux_mpeg_ps,
+    vlc_entry__demux_nsv,
+    vlc_entry__demux_nuv,
+    vlc_entry__demux_playlist_playlist,
+    vlc_entry__demux_pva,
+    vlc_entry__demux_rawaud,
+    vlc_entry__demux_rawdv,
+    vlc_entry__demux_rawvid,
+    vlc_entry__demux_smf,
+    vlc_entry__demux_stl,
+    vlc_entry__demux_subtitle,
+    vlc_entry__demux_tta,
+    vlc_entry__demux_ty,
+    vlc_entry__demux_vc1,
+    vlc_entry__demux_vobsub,
+    vlc_entry__demux_voc,
+    vlc_entry__demux_wav,
+    vlc_entry__demux_xa,
+    vlc_entry__demux_ytdl,
+    vlc_entry__gui_macosx,
+    vlc_entry__gui_ncurses,
+    vlc_entry__isa_aarch64_simd_deinterlace,
+    vlc_entry__isa_aarch64_sve_deinterlace,
+    vlc_entry__keystore_file,
+    vlc_entry__keystore_keychain,
+    vlc_entry__keystore_memory,
+    vlc_entry__logger_console,
+    vlc_entry__logger_file,
+    vlc_entry__logger_json,
+    vlc_entry__logger_syslog,
+    vlc_entry__meta_engine_folder,
+    vlc_entry__misc_addons_fsstorage,
+    vlc_entry__misc_addons_vorepository,
+    vlc_entry__misc_audioscrobbler,
+    vlc_entry__misc_fingerprinter,
+    vlc_entry__misc_inhibit_iokit_inhibit,
+    vlc_entry__misc_playlist_export,
+    vlc_entry__misc_securetransport,
+    vlc_entry__misc_stats,
+    vlc_entry__misc_xml_libxml,
+    vlc_entry__mux_asf,
+    vlc_entry__mux_avi,
+    vlc_entry__mux_dummy,
+    vlc_entry__mux_mp4_mp4,
+    vlc_entry__mux_mpeg_ps,
+    vlc_entry__mux_mpjpeg,
+    vlc_entry__mux_wav,
+    vlc_entry__packetizer_a52,
+    vlc_entry__packetizer_av1,
+    vlc_entry__packetizer_copy,
+    vlc_entry__packetizer_dts,
+    vlc_entry__packetizer_flac,
+    vlc_entry__packetizer_h264,
+    vlc_entry__packetizer_hevc,
+    vlc_entry__packetizer_mjpeg,
+    vlc_entry__packetizer_mlp,
+    vlc_entry__packetizer_mpeg4audio,
+    vlc_entry__packetizer_mpeg4video,
+    vlc_entry__packetizer_mpegaudio,
+    vlc_entry__packetizer_mpegvideo,
+    vlc_entry__packetizer_vc1,
+    vlc_entry__services_discovery_bonjour,
+    vlc_entry__services_discovery_podcast,
+    vlc_entry__services_discovery_sap,
+    vlc_entry__spu_audiobargraph_v,
+    vlc_entry__spu_dynamicoverlay_dynamicoverlay,
+    vlc_entry__spu_logo,
+    vlc_entry__spu_marq,
+    vlc_entry__spu_mosaic,
+    vlc_entry__spu_rss,
+    vlc_entry__spu_subsdelay,
+    vlc_entry__stream_filter_adf,
+    vlc_entry__stream_filter_cache_block,
+    vlc_entry__stream_filter_cache_read,
+    vlc_entry__stream_filter_decomp,
+    vlc_entry__stream_filter_hds_hds,
+    vlc_entry__stream_filter_inflate,
+    vlc_entry__stream_filter_prefetch,
+    vlc_entry__stream_filter_record,
+    vlc_entry__stream_filter_skiptags,
+    vlc_entry__stream_out_autodel,
+    vlc_entry__stream_out_bridge,
+    vlc_entry__stream_out_cycle,
+    vlc_entry__stream_out_delay,
+    vlc_entry__stream_out_display,
+    vlc_entry__stream_out_dummy,
+    vlc_entry__stream_out_duplicate,
+    vlc_entry__stream_out_es,
+    vlc_entry__stream_out_gather,
+    vlc_entry__stream_out_mosaic_bridge,
+    vlc_entry__stream_out_record,
+    vlc_entry__stream_out_rtp,
+    vlc_entry__stream_out_setid,
+    vlc_entry__stream_out_smem,
+    vlc_entry__stream_out_standard,
+    vlc_entry__stream_out_stats,
+    vlc_entry__stream_out_transcode_transcode,
+    vlc_entry__stream_out_udp,
+    vlc_entry__text_renderer_nsspeechsynthesizer,
+    vlc_entry__text_renderer_tdummy,
+    vlc_entry__video_chroma_chain,
+    vlc_entry__video_chroma_cvpx,
+    vlc_entry__video_chroma_grey_yuv,
+    vlc_entry__video_chroma_i420_nv12,
+    vlc_entry__video_chroma_i420_rgb,
+    vlc_entry__video_chroma_i420_yuy2,
+    vlc_entry__video_chroma_i422_i420,
+    vlc_entry__video_chroma_i422_yuy2,
+    vlc_entry__video_chroma_orient,
+    vlc_entry__video_chroma_rv32,
+    vlc_entry__video_chroma_yuvp,
+    vlc_entry__video_chroma_yuy2_i420,
+    vlc_entry__video_chroma_yuy2_i422,
+    vlc_entry__video_filter_adjust,
+    vlc_entry__video_filter_alphamask,
+    vlc_entry__video_filter_anaglyph,
+    vlc_entry__video_filter_antiflicker,
+    vlc_entry__video_filter_ball,
+    vlc_entry__video_filter_blend,
+    vlc_entry__video_filter_blendbench,
+    vlc_entry__video_filter_bluescreen,
+    vlc_entry__video_filter_canvas,
+    vlc_entry__video_filter_ci_filters,
+    vlc_entry__video_filter_colorthres,
+    vlc_entry__video_filter_croppadd,
+    vlc_entry__video_filter_deinterlace_deinterlace,
+    vlc_entry__video_filter_deinterlace_glblend,
+    vlc_entry__video_filter_edgedetection,
+    vlc_entry__video_filter_erase,
+    vlc_entry__video_filter_extract,
+    vlc_entry__video_filter_formatcrop,
+    vlc_entry__video_filter_fps,
+    vlc_entry__video_filter_freeze,
+    vlc_entry__video_filter_gaussianblur,
+    vlc_entry__video_filter_gradfun,
+    vlc_entry__video_filter_gradient,
+    vlc_entry__video_filter_grain,
+    vlc_entry__video_filter_hqdn3d,
+    vlc_entry__video_filter_invert,
+    vlc_entry__video_filter_magnify,
+    vlc_entry__video_filter_mirror,
+    vlc_entry__video_filter_motionblur,
+    vlc_entry__video_filter_motiondetect,
+    vlc_entry__video_filter_oldmovie,
+    vlc_entry__video_filter_opengl,
+    vlc_entry__video_filter_posterize,
+    vlc_entry__video_filter_psychedelic,
+    vlc_entry__video_filter_puzzle_puzzle,
+    vlc_entry__video_filter_ripple,
+    vlc_entry__video_filter_rotate,
+    vlc_entry__video_filter_scale,
+    vlc_entry__video_filter_scene,
+    vlc_entry__video_filter_sepia,
+    vlc_entry__video_filter_sharpen,
+    vlc_entry__video_filter_transform,
+    vlc_entry__video_filter_vhs,
+    vlc_entry__video_filter_wave,
+    vlc_entry__video_output_apple_VLCCVOpenGLProvider,
+    vlc_entry__video_output_caopengllayer,
+    vlc_entry__video_output_flaschen,
+    vlc_entry__video_output_macosx,
+    vlc_entry__video_output_opengl_display,
+    vlc_entry__video_output_opengl_filter_draw,
+    vlc_entry__video_output_opengl_filter_mock,
+    vlc_entry__video_output_opengl_interop_cvpx,
+    vlc_entry__video_output_splitter,
+    vlc_entry__video_output_vdummy,
+    vlc_entry__video_output_vgl,
+    vlc_entry__video_output_vmem,
+    vlc_entry__video_output_wdummy,
+    vlc_entry__video_output_wextern,
+    vlc_entry__video_output_window_macosx,
+    vlc_entry__video_output_yuv,
+    vlc_entry__video_splitter_clone,
+    vlc_entry__video_splitter_wall,
+    vlc_entry__visualization_visual_visual,
+
+    NULL
+
+};
