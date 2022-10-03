@@ -52,6 +52,8 @@
 #define ADDONS_SCRIPTS_DIR  ADDONS_DIR DIR_SEP "lua"
 #define ADDONS_CATALOG      ADDONS_DIR DIR_SEP "catalog.xml"
 
+static struct data_pointer_t data_pointer = { {NULL}, TYPE_NONE };
+
 static struct
 {
     addon_type_t t;

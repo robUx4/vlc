@@ -43,6 +43,7 @@
 /*****************************************************************************
  * Local prototypes
  *****************************************************************************/
+static struct data_pointer_t data_pointer = { {NULL}, TYPE_NONE };
 
 static int   Open ( vlc_object_t * );
 static void  Close ( vlc_object_t * );
