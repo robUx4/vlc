@@ -1,0 +1,12 @@
+GCC_PREPROCESSOR_DEFINITIONS[sdk=embedded*] = $(inherited) GLES_SILENCE_DEPRECATION USE_OPENGL_ES2=1;
+
+EXCLUDED_SOURCE_FILE_NAMES[arch=x86_64] = $(inherited) @ARM64_FILES@;
+EXCLUDED_SOURCE_FILE_NAMES[arch=arm64*] = $(inherited) @X86_FILES@;
+EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*][arch=x86_64] = $(inherited) @ARM64_FILES@; @X86_FILES@;
+
+EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*] = $(inherited) @MACOS_FILES@;
+EXCLUDED_SOURCE_FILE_NAMES[sdk=macos*] = $(inherited) @IOS_FILES@;
+EXCLUDED_SOURCE_FILE_NAMES[sdk=appletv*] = $(inherited) modules/access/avcapture.m @MACOS_FILES@;
+
+OTHER_LDFLAGS[sdk=embedded*] = $(inherited) -framework OpenGLES -framework CoreImage -weak_framework UIKit;
+OTHER_LDFLAGS[sdk=macos*] = $(inherited) -framework ApplicationServices -framework IOKit -framework OpenGL -weak_framework AppKit;

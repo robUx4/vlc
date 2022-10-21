@@ -402,12 +402,13 @@ static int Control(demux_t *p_demux, int i_query, va_list args)
 
     AVCaptureDevice *device = _device;
 
+#if TARGET_OS_OSX
     if ( device.isInUseByAnotherApplication == YES )
     {
         msg_Err(_demux, "default capture device is exclusively in use by another application");
         return nil;
     }
-
+#endif
     if (@available(macOS 10.14, *)) {
         msg_Dbg(_demux, "Check user consent for access to the video device");
 

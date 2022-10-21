@@ -1,9 +1,11 @@
 #include <stddef.h>
+
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
+
 #define VLC_ENTRY_FUNC(funcname)int funcname(int (*)(void *, void *, int, ...), void *)
 VLC_ENTRY_FUNC(vlc_entry__access_amt);
-VLC_ENTRY_FUNC(vlc_entry__access_avaudiocapture);
-VLC_ENTRY_FUNC(vlc_entry__access_avcapture);
-VLC_ENTRY_FUNC(vlc_entry__access_cdda);
 VLC_ENTRY_FUNC(vlc_entry__access_concat);
 VLC_ENTRY_FUNC(vlc_entry__access_data);
 VLC_ENTRY_FUNC(vlc_entry__access_fs);
@@ -28,13 +30,11 @@ VLC_ENTRY_FUNC(vlc_entry__access_rtp_raw);
 VLC_ENTRY_FUNC(vlc_entry__access_rtp_rtp);
 VLC_ENTRY_FUNC(vlc_entry__access_rtp_xiph);
 VLC_ENTRY_FUNC(vlc_entry__access_satip);
-VLC_ENTRY_FUNC(vlc_entry__access_screen_screen);
 VLC_ENTRY_FUNC(vlc_entry__access_sdp);
 VLC_ENTRY_FUNC(vlc_entry__access_shm);
 VLC_ENTRY_FUNC(vlc_entry__access_tcp);
 VLC_ENTRY_FUNC(vlc_entry__access_timecode);
 VLC_ENTRY_FUNC(vlc_entry__access_udp);
-VLC_ENTRY_FUNC(vlc_entry__access_vcd_vcd);
 VLC_ENTRY_FUNC(vlc_entry__access_vdr);
 VLC_ENTRY_FUNC(vlc_entry__audio_filter_audiobargraph_a);
 VLC_ENTRY_FUNC(vlc_entry__audio_filter_center);
@@ -62,12 +62,10 @@ VLC_ENTRY_FUNC(vlc_entry__audio_mixer_float);
 VLC_ENTRY_FUNC(vlc_entry__audio_mixer_integer);
 VLC_ENTRY_FUNC(vlc_entry__audio_output_adummy);
 VLC_ENTRY_FUNC(vlc_entry__audio_output_amem);
-VLC_ENTRY_FUNC(vlc_entry__audio_output_auhal);
 VLC_ENTRY_FUNC(vlc_entry__audio_output_file);
 VLC_ENTRY_FUNC(vlc_entry__codec_adpcm);
 VLC_ENTRY_FUNC(vlc_entry__codec_aes3);
 VLC_ENTRY_FUNC(vlc_entry__codec_araw);
-VLC_ENTRY_FUNC(vlc_entry__codec_audiotoolbox_midi);
 VLC_ENTRY_FUNC(vlc_entry__codec_cc);
 VLC_ENTRY_FUNC(vlc_entry__codec_cdg);
 VLC_ENTRY_FUNC(vlc_entry__codec_cvdsub);
@@ -92,10 +90,9 @@ VLC_ENTRY_FUNC(vlc_entry__codec_svcdsub);
 VLC_ENTRY_FUNC(vlc_entry__codec_t140);
 VLC_ENTRY_FUNC(vlc_entry__codec_telx);
 VLC_ENTRY_FUNC(vlc_entry__codec_textst);
-VLC_ENTRY_FUNC(vlc_entry__codec_ttml_ttml);
+// VLC_ENTRY_FUNC(vlc_entry__codec_ttml_ttml);
 VLC_ENTRY_FUNC(vlc_entry__codec_uleaddvaudio);
-VLC_ENTRY_FUNC(vlc_entry__codec_videotoolbox);
-VLC_ENTRY_FUNC(vlc_entry__codec_webvtt_webvtt);
+// VLC_ENTRY_FUNC(vlc_entry__codec_webvtt_webvtt);
 VLC_ENTRY_FUNC(vlc_entry__control_cli_cli);
 VLC_ENTRY_FUNC(vlc_entry__control_dummy);
 VLC_ENTRY_FUNC(vlc_entry__control_gestures);
@@ -140,12 +137,7 @@ VLC_ENTRY_FUNC(vlc_entry__demux_voc);
 VLC_ENTRY_FUNC(vlc_entry__demux_wav);
 VLC_ENTRY_FUNC(vlc_entry__demux_xa);
 VLC_ENTRY_FUNC(vlc_entry__demux_ytdl);
-VLC_ENTRY_FUNC(vlc_entry__gui_macosx);
-VLC_ENTRY_FUNC(vlc_entry__gui_ncurses);
-VLC_ENTRY_FUNC(vlc_entry__isa_aarch64_simd_deinterlace);
-VLC_ENTRY_FUNC(vlc_entry__isa_aarch64_sve_deinterlace);
 VLC_ENTRY_FUNC(vlc_entry__keystore_file);
-VLC_ENTRY_FUNC(vlc_entry__keystore_keychain);
 VLC_ENTRY_FUNC(vlc_entry__keystore_memory);
 VLC_ENTRY_FUNC(vlc_entry__logger_console);
 VLC_ENTRY_FUNC(vlc_entry__logger_file);
@@ -156,7 +148,6 @@ VLC_ENTRY_FUNC(vlc_entry__misc_addons_fsstorage);
 VLC_ENTRY_FUNC(vlc_entry__misc_addons_vorepository);
 VLC_ENTRY_FUNC(vlc_entry__misc_audioscrobbler);
 VLC_ENTRY_FUNC(vlc_entry__misc_fingerprinter);
-VLC_ENTRY_FUNC(vlc_entry__misc_inhibit_iokit_inhibit);
 VLC_ENTRY_FUNC(vlc_entry__misc_playlist_export);
 VLC_ENTRY_FUNC(vlc_entry__misc_securetransport);
 VLC_ENTRY_FUNC(vlc_entry__misc_stats);
@@ -182,7 +173,6 @@ VLC_ENTRY_FUNC(vlc_entry__packetizer_mpeg4video);
 VLC_ENTRY_FUNC(vlc_entry__packetizer_mpegaudio);
 VLC_ENTRY_FUNC(vlc_entry__packetizer_mpegvideo);
 VLC_ENTRY_FUNC(vlc_entry__packetizer_vc1);
-VLC_ENTRY_FUNC(vlc_entry__services_discovery_bonjour);
 VLC_ENTRY_FUNC(vlc_entry__services_discovery_podcast);
 VLC_ENTRY_FUNC(vlc_entry__services_discovery_sap);
 VLC_ENTRY_FUNC(vlc_entry__spu_audiobargraph_v);
@@ -193,7 +183,6 @@ VLC_ENTRY_FUNC(vlc_entry__spu_mosaic);
 VLC_ENTRY_FUNC(vlc_entry__spu_rss);
 VLC_ENTRY_FUNC(vlc_entry__spu_subsdelay);
 VLC_ENTRY_FUNC(vlc_entry__stream_filter_adf);
-VLC_ENTRY_FUNC(vlc_entry__stream_filter_cache_block);
 VLC_ENTRY_FUNC(vlc_entry__stream_filter_cache_read);
 VLC_ENTRY_FUNC(vlc_entry__stream_filter_decomp);
 VLC_ENTRY_FUNC(vlc_entry__stream_filter_hds_hds);
@@ -219,10 +208,8 @@ VLC_ENTRY_FUNC(vlc_entry__stream_out_standard);
 VLC_ENTRY_FUNC(vlc_entry__stream_out_stats);
 VLC_ENTRY_FUNC(vlc_entry__stream_out_transcode_transcode);
 VLC_ENTRY_FUNC(vlc_entry__stream_out_udp);
-VLC_ENTRY_FUNC(vlc_entry__text_renderer_nsspeechsynthesizer);
 VLC_ENTRY_FUNC(vlc_entry__text_renderer_tdummy);
 VLC_ENTRY_FUNC(vlc_entry__video_chroma_chain);
-VLC_ENTRY_FUNC(vlc_entry__video_chroma_cvpx);
 VLC_ENTRY_FUNC(vlc_entry__video_chroma_grey_yuv);
 VLC_ENTRY_FUNC(vlc_entry__video_chroma_i420_nv12);
 VLC_ENTRY_FUNC(vlc_entry__video_chroma_i420_rgb);
@@ -243,7 +230,6 @@ VLC_ENTRY_FUNC(vlc_entry__video_filter_blend);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_blendbench);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_bluescreen);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_canvas);
-VLC_ENTRY_FUNC(vlc_entry__video_filter_ci_filters);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_colorthres);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_croppadd);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_deinterlace_deinterlace);
@@ -278,32 +264,70 @@ VLC_ENTRY_FUNC(vlc_entry__video_filter_sharpen);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_transform);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_vhs);
 VLC_ENTRY_FUNC(vlc_entry__video_filter_wave);
-VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCCVOpenGLProvider);
-VLC_ENTRY_FUNC(vlc_entry__video_output_caopengllayer);
 VLC_ENTRY_FUNC(vlc_entry__video_output_flaschen);
-VLC_ENTRY_FUNC(vlc_entry__video_output_macosx);
 VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_display);
 VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_filter_draw);
 VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_filter_mock);
-VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_interop_cvpx);
 VLC_ENTRY_FUNC(vlc_entry__video_output_splitter);
 VLC_ENTRY_FUNC(vlc_entry__video_output_vdummy);
 VLC_ENTRY_FUNC(vlc_entry__video_output_vgl);
 VLC_ENTRY_FUNC(vlc_entry__video_output_vmem);
 VLC_ENTRY_FUNC(vlc_entry__video_output_wdummy);
 VLC_ENTRY_FUNC(vlc_entry__video_output_wextern);
-VLC_ENTRY_FUNC(vlc_entry__video_output_window_macosx);
 VLC_ENTRY_FUNC(vlc_entry__video_output_yuv);
 VLC_ENTRY_FUNC(vlc_entry__video_splitter_clone);
 VLC_ENTRY_FUNC(vlc_entry__video_splitter_wall);
 VLC_ENTRY_FUNC(vlc_entry__visualization_visual_visual);
 
+ /* Arch ARM64 modules */
+#if defined(__arm64__) || defined(__aarch64__)
+VLC_ENTRY_FUNC(vlc_entry__isa_aarch64_simd_deinterlace);
+VLC_ENTRY_FUNC(vlc_entry__isa_aarch64_sve_deinterlace);
+#endif
+
+ /* Apple platfom common modules */
+#ifdef __APPLE__
+#if !TARGET_OS_TV
+VLC_ENTRY_FUNC(vlc_entry__access_avcapture);
+#endif
+VLC_ENTRY_FUNC(vlc_entry__codec_audiotoolbox_midi);
+VLC_ENTRY_FUNC(vlc_entry__codec_videotoolbox_decoder);
+VLC_ENTRY_FUNC(vlc_entry__codec_videotoolbox_encoder);
+VLC_ENTRY_FUNC(vlc_entry__keystore_keychain);
+VLC_ENTRY_FUNC(vlc_entry__services_discovery_bonjour);
+VLC_ENTRY_FUNC(vlc_entry__video_chroma_cvpx);
+VLC_ENTRY_FUNC(vlc_entry__video_filter_ci_filters);
+VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCCVOpenGLProvider);
+VLC_ENTRY_FUNC(vlc_entry__video_output_opengl_interop_cvpx);
+#endif
+
+ /* Apple macOS modules */
+#if defined(TARGET_OS_OSX) && TARGET_OS_OSX
+VLC_ENTRY_FUNC(vlc_entry__access_avaudiocapture);
+VLC_ENTRY_FUNC(vlc_entry__access_cdda);
+VLC_ENTRY_FUNC(vlc_entry__access_screen_screen);
+VLC_ENTRY_FUNC(vlc_entry__access_vcd_vcd);
+VLC_ENTRY_FUNC(vlc_entry__audio_output_auhal);
+VLC_ENTRY_FUNC(vlc_entry__gui_macosx);
+VLC_ENTRY_FUNC(vlc_entry__gui_ncurses);
+VLC_ENTRY_FUNC(vlc_entry__misc_inhibit_iokit_inhibit);
+VLC_ENTRY_FUNC(vlc_entry__notify_osx_notifications);
+VLC_ENTRY_FUNC(vlc_entry__text_renderer_nsspeechsynthesizer);
+VLC_ENTRY_FUNC(vlc_entry__video_output_caopengllayer);
+VLC_ENTRY_FUNC(vlc_entry__video_output_macosx);
+VLC_ENTRY_FUNC(vlc_entry__video_output_window_macosx);
+#endif
+
+ /* Apple iOS modules */
+#if defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE
+VLC_ENTRY_FUNC(vlc_entry__misc_inhibit_uikit_inhibit);
+VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCOpenGLES2VideoView);
+VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCVideoUIView);
+#endif
+
 const void *vlc_static_modules[] = {
 
     vlc_entry__access_amt,
-    vlc_entry__access_avaudiocapture,
-    vlc_entry__access_avcapture,
-    vlc_entry__access_cdda,
     vlc_entry__access_concat,
     vlc_entry__access_data,
     vlc_entry__access_fs,
@@ -328,13 +352,11 @@ const void *vlc_static_modules[] = {
     vlc_entry__access_rtp_rtp,
     vlc_entry__access_rtp_xiph,
     vlc_entry__access_satip,
-    vlc_entry__access_screen_screen,
     vlc_entry__access_sdp,
     vlc_entry__access_shm,
     vlc_entry__access_tcp,
     vlc_entry__access_timecode,
     vlc_entry__access_udp,
-    vlc_entry__access_vcd_vcd,
     vlc_entry__access_vdr,
     vlc_entry__audio_filter_audiobargraph_a,
     vlc_entry__audio_filter_center,
@@ -362,12 +384,10 @@ const void *vlc_static_modules[] = {
     vlc_entry__audio_mixer_integer,
     vlc_entry__audio_output_adummy,
     vlc_entry__audio_output_amem,
-    vlc_entry__audio_output_auhal,
     vlc_entry__audio_output_file,
     vlc_entry__codec_adpcm,
     vlc_entry__codec_aes3,
     vlc_entry__codec_araw,
-    vlc_entry__codec_audiotoolbox_midi,
     vlc_entry__codec_cc,
     vlc_entry__codec_cdg,
     vlc_entry__codec_cvdsub,
@@ -392,10 +412,9 @@ const void *vlc_static_modules[] = {
     vlc_entry__codec_t140,
     vlc_entry__codec_telx,
     vlc_entry__codec_textst,
-    vlc_entry__codec_ttml_ttml,
+    // vlc_entry__codec_ttml_ttml,
     vlc_entry__codec_uleaddvaudio,
-    vlc_entry__codec_videotoolbox,
-    vlc_entry__codec_webvtt_webvtt,
+    // vlc_entry__codec_webvtt_webvtt,
     vlc_entry__control_cli_cli,
     vlc_entry__control_dummy,
     vlc_entry__control_gestures,
@@ -440,12 +459,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__demux_wav,
     vlc_entry__demux_xa,
     vlc_entry__demux_ytdl,
-    vlc_entry__gui_macosx,
-    vlc_entry__gui_ncurses,
-    vlc_entry__isa_aarch64_simd_deinterlace,
-    vlc_entry__isa_aarch64_sve_deinterlace,
     vlc_entry__keystore_file,
-    vlc_entry__keystore_keychain,
     vlc_entry__keystore_memory,
     vlc_entry__logger_console,
     vlc_entry__logger_file,
@@ -456,7 +470,6 @@ const void *vlc_static_modules[] = {
     vlc_entry__misc_addons_vorepository,
     vlc_entry__misc_audioscrobbler,
     vlc_entry__misc_fingerprinter,
-    vlc_entry__misc_inhibit_iokit_inhibit,
     vlc_entry__misc_playlist_export,
     vlc_entry__misc_securetransport,
     vlc_entry__misc_stats,
@@ -482,7 +495,6 @@ const void *vlc_static_modules[] = {
     vlc_entry__packetizer_mpegaudio,
     vlc_entry__packetizer_mpegvideo,
     vlc_entry__packetizer_vc1,
-    vlc_entry__services_discovery_bonjour,
     vlc_entry__services_discovery_podcast,
     vlc_entry__services_discovery_sap,
     vlc_entry__spu_audiobargraph_v,
@@ -493,7 +505,6 @@ const void *vlc_static_modules[] = {
     vlc_entry__spu_rss,
     vlc_entry__spu_subsdelay,
     vlc_entry__stream_filter_adf,
-    vlc_entry__stream_filter_cache_block,
     vlc_entry__stream_filter_cache_read,
     vlc_entry__stream_filter_decomp,
     vlc_entry__stream_filter_hds_hds,
@@ -519,10 +530,8 @@ const void *vlc_static_modules[] = {
     vlc_entry__stream_out_stats,
     vlc_entry__stream_out_transcode_transcode,
     vlc_entry__stream_out_udp,
-    vlc_entry__text_renderer_nsspeechsynthesizer,
     vlc_entry__text_renderer_tdummy,
     vlc_entry__video_chroma_chain,
-    vlc_entry__video_chroma_cvpx,
     vlc_entry__video_chroma_grey_yuv,
     vlc_entry__video_chroma_i420_nv12,
     vlc_entry__video_chroma_i420_rgb,
@@ -543,7 +552,6 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_filter_blendbench,
     vlc_entry__video_filter_bluescreen,
     vlc_entry__video_filter_canvas,
-    vlc_entry__video_filter_ci_filters,
     vlc_entry__video_filter_colorthres,
     vlc_entry__video_filter_croppadd,
     vlc_entry__video_filter_deinterlace_deinterlace,
@@ -578,25 +586,66 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_filter_transform,
     vlc_entry__video_filter_vhs,
     vlc_entry__video_filter_wave,
-    vlc_entry__video_output_apple_VLCCVOpenGLProvider,
-    vlc_entry__video_output_caopengllayer,
     vlc_entry__video_output_flaschen,
-    vlc_entry__video_output_macosx,
     vlc_entry__video_output_opengl_display,
     vlc_entry__video_output_opengl_filter_draw,
     vlc_entry__video_output_opengl_filter_mock,
-    vlc_entry__video_output_opengl_interop_cvpx,
     vlc_entry__video_output_splitter,
     vlc_entry__video_output_vdummy,
     vlc_entry__video_output_vgl,
     vlc_entry__video_output_vmem,
     vlc_entry__video_output_wdummy,
     vlc_entry__video_output_wextern,
-    vlc_entry__video_output_window_macosx,
     vlc_entry__video_output_yuv,
     vlc_entry__video_splitter_clone,
     vlc_entry__video_splitter_wall,
     vlc_entry__visualization_visual_visual,
+
+ /* Arch ARM64 modules */
+#if defined(__arm64__) || defined(__aarch64__)
+    vlc_entry__isa_aarch64_simd_deinterlace,
+    vlc_entry__isa_aarch64_sve_deinterlace,
+#endif
+
+ /* Apple platfom common modules */
+#ifdef __APPLE__
+#if !TARGET_OS_TV
+    vlc_entry__access_avcapture,
+#endif
+    vlc_entry__codec_audiotoolbox_midi,
+    vlc_entry__codec_videotoolbox_decoder,
+    vlc_entry__codec_videotoolbox_encoder,
+    vlc_entry__keystore_keychain,
+    vlc_entry__services_discovery_bonjour,
+    vlc_entry__video_chroma_cvpx,
+    vlc_entry__video_filter_ci_filters,
+    vlc_entry__video_output_apple_VLCCVOpenGLProvider,
+    vlc_entry__video_output_opengl_interop_cvpx,
+#endif
+
+ /* Apple macOS modules */
+#if defined(TARGET_OS_OSX) && TARGET_OS_OSX
+    vlc_entry__access_avaudiocapture,
+    vlc_entry__access_cdda,
+    vlc_entry__access_screen_screen,
+    vlc_entry__access_vcd_vcd,
+    vlc_entry__audio_output_auhal,
+    vlc_entry__gui_macosx,
+    vlc_entry__gui_ncurses,
+    vlc_entry__misc_inhibit_iokit_inhibit,
+    vlc_entry__notify_osx_notifications,
+    vlc_entry__text_renderer_nsspeechsynthesizer,
+    vlc_entry__video_output_caopengllayer,
+    vlc_entry__video_output_macosx,
+    vlc_entry__video_output_window_macosx,
+#endif
+
+ /* Apple iOS modules */
+#if defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE
+    vlc_entry__misc_inhibit_uikit_inhibit,
+    vlc_entry__video_output_apple_VLCOpenGLES2VideoView,
+    vlc_entry__video_output_apple_VLCVideoUIView,
+#endif
 
     NULL
 

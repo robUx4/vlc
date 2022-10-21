@@ -1,32 +1,54 @@
 /* config.h.  Generated from config.h.in by configure.  */
 /* config.h.in.  Generated from configure.ac by autoheader.  */
 
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
+
 /* Define if building universal (internal helper macro) */
 /* #undef AC_APPLE_UNIVERSAL_BUILD */
 
 /* Define to 1 to allow running VLC as root (uid 0). */
 /* #undef ALLOW_RUN_AS_ROOT */
 
+#if defined(__x86_64__) || defined(_M_X64)
+
+// Only used in modules/video_chroma
+#define PLUGIN_SSE2 1
+
 /* Define to 1 if AVX inline assembly is available. */
-/* #undef CAN_COMPILE_AVX */
+#define CAN_COMPILE_AVX 1
 
 /* Define to 1 if AVX2 inline assembly is available. */
-/* #undef CAN_COMPILE_AVX2 */
+#define CAN_COMPILE_AVX2 1
+
+/* Define to 1 if AVX2 intrinsics are available. */
+#define HAVE_AVX2_INTRINSICS 1
 
 /* Define to 1 if SSE2 inline assembly is available. */
-/* #undef CAN_COMPILE_SSE2 */
+#define CAN_COMPILE_SSE2 1
+
+/* Define to 1 if SSE2 intrinsics are available. */
+#define HAVE_SSE2_INTRINSICS 1
 
 /* Define to 1 if SSE3 inline assembly is available. */
-/* #undef CAN_COMPILE_SSE3 */
+#define CAN_COMPILE_SSE3 1
 
 /* Define to 1 if SSE4_1 inline assembly is available. */
-/* #undef CAN_COMPILE_SSE4_1 */
+#define CAN_COMPILE_SSE4_1 1
 
 /* Define to 1 if SSSE3 inline assembly is available. */
-/* #undef CAN_COMPILE_SSSE3 */
+#define CAN_COMPILE_SSSE3 1
+
+#endif
+
+// Only used in modules/video_chroma
+#ifndef PLUGIN_SSE2
+# define PLUGIN_PLAIN 1
+#endif
 
 /* The ./configure command line */
-#define CONFIGURE_LINE "./configure  '--with-contrib=no' '--disable-lua' '--disable-avcodec' '--disable-swscale' '--disable-a52' '--disable-sparkle' '--disable-gnutls' 'YACC=/opt/homebrew/opt/bison/bin/bison -y'"
+#define CONFIGURE_LINE "CMake"
 
 /* Copyright string */
 #define COPYRIGHT_MESSAGE "Copyright © @VLC_COPYRIGHT_YEARS@ the VideoLAN team"
@@ -82,8 +104,9 @@
 
 /* Define to 1 if you have the <ApplicationServices/ApplicationServices.h>
    header file. */
+#if defined(__APPLE__) && TARGET_OS_OSX
 #define HAVE_APPLICATIONSERVICES_APPLICATIONSERVICES_H 1
-
+#endif
 /* Define if libaribb24 is available. */
 /* #undef HAVE_ARIBB24 */
 
@@ -103,13 +126,11 @@
 #define HAVE_ATTRIBUTE_PACKED 1
 
 /* Define to 1 if you have the <AudioToolbox/AudioToolbox.h> header file. */
+#if defined(__APPLE__)
 #define HAVE_AUDIOTOOLBOX_AUDIOTOOLBOX_H 1
-
+#endif
 /* Define if the d3d11va module is built */
 /* #undef HAVE_AVCODEC_D3D11VA */
-
-/* Define to 1 if AVX2 intrinsics are available. */
-/* #undef HAVE_AVX2_INTRINSICS */
 
 /* Define to 1 if you have the `backtrace' function. */
 #define HAVE_BACKTRACE 1
@@ -139,7 +160,7 @@
 #define HAVE_CSS 1
 
 /* define if the compiler supports basic C++14 syntax */
-/* #undef HAVE_CXX14 */
+#define HAVE_CXX14 1
 
 /* Define to 1 if C++ headers define locale_t */
 #define HAVE_CXX_LOCALE_T 1
@@ -506,9 +527,6 @@
 /* Define to 1 if sparkle is enabled. */
 /* #undef HAVE_SPARKLE */
 
-/* Define to 1 if SSE2 intrinsics are available. */
-/* #undef HAVE_SSE2_INTRINSICS */
-
 /* Define to 1 if <assert.h> defines static_assert. */
 #define HAVE_STATIC_ASSERT 1
 
@@ -663,11 +681,12 @@
 /* Define to 1 if you have the <wchar.h> header file. */
 #define HAVE_WCHAR_H 1
 
+/***** Not available in iOS SDK *******/
 /* Define to 1 if you have the `wordexp' function. */
-#define HAVE_WORDEXP 1
+/* #define HAVE_WORDEXP 1 */
 
 /* Define to 1 if you have the <wordexp.h> header file. */
-#define HAVE_WORDEXP_H 1
+/* #define HAVE_WORDEXP_H 1 */
 
 /* Define to 1 if you have the `writev' function. */
 #define HAVE_WRITEV 1

@@ -1,5 +1,6 @@
-
-##### modules/gui/macosx 
+# -----------------------------------------------------------------------------
+# modules/gui/macosx 
+# -----------------------------------------------------------------------------
 
 file(GLOB_RECURSE vlcmacosx_SOURCES CONFIGURE_DEPENDS
 modules/gui/macosx/coreinteraction/*.m
@@ -48,13 +49,13 @@ modules/gui/macosx/Resources/vlc.scriptTerminology
 modules/gui/macosx/UI/*.xib
 )
 
-# Do not move the source_group line
-source_group(TREE ${CMAKE_SOURCE_DIR}/modules/gui/macosx 
-    FILES ${vlcmacosx_SOURCES} ${vlcmacosx_HEADERS} ${vlcmacosx_RESOURCES})
-
 list(APPEND vlcmacosx_SOURCES
 bin/darwinvlc.m
 )
+
+# Do not move the source_group line
+source_group(TREE ${CMAKE_SOURCE_DIR} 
+    FILES ${vlcmacosx_SOURCES} ${vlcmacosx_HEADERS} ${vlcmacosx_RESOURCES})
 
 if(NOT BUILD_SHARED_LIBS)
     list(APPEND vlcmacosx_SOURCES static-module-list.c)
@@ -86,6 +87,8 @@ set_target_properties(vlcmacosx PROPERTIES
     XCODE_ATTRIBUTE_PRODUCT_NAME VLC
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.vlc"  # Must match Info.plist and MACOSX_BUNDLE_GUI_IDENTIFIER
     XCODE_ATTRIBUTE_LD_RUNPATH_SEARCH_PATHS "@executable_path/../Frameworks"
+    XCODE_ATTRIBUTE_ARCHS "\$(inherited)"
+    XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "\$(inherited)"
     
     # XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY "iPhone Developer"
     # XCODE_ATTRIBUTE_DEBUG_INFORMATION_FORMAT "dwarf-with-dsym"
@@ -99,6 +102,9 @@ if(NOT BUILD_SHARED_LIBS)
 endif()
 
 target_link_libraries(vlcmacosx
+    "-framework ApplicationServices"
+    "-framework IOKit"
+    "-framework OpenGL"
     "-framework AppKit"
     "-framework MediaPlayer"
     "-framework ScriptingBridge"
