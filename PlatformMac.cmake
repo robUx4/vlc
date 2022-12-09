@@ -70,8 +70,12 @@ set_source_files_properties(
     PROPERTIES COMPILE_FLAGS -fno-objc-arc)
 
 add_executable(vlcmacosx MACOSX_BUNDLE ${vlcmacosx_SOURCES} ${vlcmacosx_HEADERS} ${vlcmacosx_RESOURCES})
-target_include_directories(vlcmacosx PRIVATE modules/gui/macosx)
 
+target_include_directories(vlcmacosx PRIVATE modules/gui/macosx)
+target_compile_definitions(vlcmacosx PRIVATE 
+    HAVE_CONFIG_H
+    _INTL_REDIRECT_MACROS
+)
 set_target_properties(vlcmacosx PROPERTIES 
     OUTPUT_NAME VLC
     RESOURCE "${vlcmacosx_RESOURCES}"
@@ -82,19 +86,13 @@ set_target_properties(vlcmacosx PROPERTIES
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${VLC_VERSION_MAJOR}.${VLC_VERSION_MINOR}.${VLC_VERSION_REVISION}"
     MACOSX_BUNDLE_COPYRIGHT "Copyright (c) ${VLC_COPYRIGHT_YEARS} VLC authors and VideoLAN"
     
-    XCODE_EMBED_FRAMEWORKS "vlccore;vlcmodules;libvlc"
+    XCODE_EMBED_FRAMEWORKS "VLC::vlccore;VLC::vlcmodules;VLC::libvlc"
     XCODE_EMBED_FRAMEWORKS_CODE_SIGN_ON_COPY TRUE
     XCODE_ATTRIBUTE_PRODUCT_NAME VLC
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.vlc"  # Must match Info.plist and MACOSX_BUNDLE_GUI_IDENTIFIER
     XCODE_ATTRIBUTE_LD_RUNPATH_SEARCH_PATHS "@executable_path/../Frameworks"
     XCODE_ATTRIBUTE_ARCHS "\$(inherited)"
     XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "\$(inherited)"
-    
-    # XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY "iPhone Developer"
-    # XCODE_ATTRIBUTE_DEBUG_INFORMATION_FORMAT "dwarf-with-dsym"
-    # XCODE_ATTRIBUTE_GCC_PRECOMPILE_PREFIX_HEADER YES
-    # XCODE_ATTRIBUTE_GCC_PREFIX_HEADER ${CMAKE_CURRENT_LIST_DIR}/NavApp3_Prefix.pch
-    # XCODE_ATTRIBUTE_INFOPLIST_PREPROCESS YES
 )
 
 if(NOT BUILD_SHARED_LIBS)
@@ -102,13 +100,14 @@ if(NOT BUILD_SHARED_LIBS)
 endif()
 
 target_link_libraries(vlcmacosx
+    "-framework AppKit"
     "-framework ApplicationServices"
     "-framework IOKit"
-    "-framework OpenGL"
-    "-framework AppKit"
     "-framework MediaPlayer"
+    "-framework OpenGL"
+    "-framework QuickLook"
     "-framework ScriptingBridge"
     "-framework SystemConfiguration"
     "-framework WebKit"
-    libvlc
+    VLC::libvlc
 )

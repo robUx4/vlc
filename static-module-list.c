@@ -320,10 +320,14 @@ VLC_ENTRY_FUNC(vlc_entry__video_output_window_macosx);
 
  /* Apple iOS modules */
 #if defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE
+VLC_ENTRY_FUNC(vlc_entry__audio_output_audiounit_ios);
 VLC_ENTRY_FUNC(vlc_entry__misc_inhibit_uikit_inhibit);
 VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCOpenGLES2VideoView);
 VLC_ENTRY_FUNC(vlc_entry__video_output_apple_VLCVideoUIView);
 #endif
+
+//VLC_ENTRY_FUNC(vlc_entry__codec_png);
+//VLC_ENTRY_FUNC(vlc_entry__codec_jpeg);
 
 const void *vlc_static_modules[] = {
 
@@ -642,10 +646,14 @@ const void *vlc_static_modules[] = {
 
  /* Apple iOS modules */
 #if defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE
+    vlc_entry__audio_output_audiounit_ios,
     vlc_entry__misc_inhibit_uikit_inhibit,
     vlc_entry__video_output_apple_VLCOpenGLES2VideoView,
     vlc_entry__video_output_apple_VLCVideoUIView,
 #endif
+
+    //vlc_entry__codec_png,
+    //vlc_entry__codec_jpeg,
 
     NULL
 

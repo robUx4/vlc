@@ -5,10 +5,14 @@ set(VLC_VERSION_MINOR    0)
 set(VLC_VERSION_REVISION 0)
 set(VLC_VERSION_EXTRA    0)
 set(VLC_VERSION_SUFFIX   dev)
+set(VLC_VERSION "${VLC_VERSION_MAJOR}.${VLC_VERSION_MINOR}.${VLC_VERSION_REVISION}")
+
+# libvlc .so version
+set(LIBVLC_ABI_MAJOR 12)
+set(LIBVLC_ABI_MINOR  0)
+set(LIBVLC_ABI_MICRO  0)
 
 set(VLC_COPYRIGHT_YEARS "1996-2024" CACHE STRING "")
-set(VLC_VERSION "${VLC_VERSION_MAJOR}.${VLC_VERSION_MINOR}.${VLC_VERSION_REVISION}")
-set(PACKAGE_VERSION "${VLC_VERSION_MAJOR}.${VLC_VERSION_MINOR}.${VLC_VERSION_REVISION}-${VLC_VERSION_SUFFIX}")
 
 set(BUNLDE_IDENTIFIER_PREFIX "org.videolan"
     CACHE STRING "Prefix used for the Xcode build setting PRODUCT_BUNDLE_IDENTIFIER, and Info.plist CFBundleIdentifier")
@@ -97,11 +101,6 @@ if(APPLE AND NOT XCODE)
     add_compile_options(-fobjc-arc)
 endif()
 
-add_compile_definitions(
-    HAVE_CONFIG_H
-    _INTL_REDIRECT_MACROS
-)
-
 # -----------------------------------------------------------------------------
 # VLC specifc definitions
 # -----------------------------------------------------------------------------
@@ -187,6 +186,7 @@ CHECK_INCLUDE_FILE(stdckdint.h HAVE_STDCKDINT_H)
 
 # Static lib only
 add_library(vlccompat STATIC ${compat_SOURCES})
+
 target_include_directories(vlccompat PUBLIC ${DERIVED_SOURCES_DIR} include)
 if(NOT HAVE_STDBIT_H)
     target_include_directories(vlccompat PUBLIC compat/stdbit)
@@ -194,7 +194,9 @@ endif()
 if(NOT HAVE_STDCKDINT_H)
     target_include_directories(vlccompat PUBLIC compat/stdckdint)
 endif()
-
+target_compile_definitions(vlccompat PRIVATE
+    HAVE_CONFIG_H
+    _INTL_REDIRECT_MACROS)
 set_target_properties(vlccompat PROPERTIES
     VERSION ${VLC_VERSION}
     XCODE_ATTRIBUTE_ARCHS "\$(inherited)"
@@ -209,7 +211,35 @@ add_library(VLC::vlccompat ALIAS vlccompat)
 # src ==> vlccore
 # -----------------------------------------------------------------------------
 
-# Generate `vlc_about.h`
+#### Generate `revision.c`
+find_package(Git)
+if(GIT_FOUND AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/.git")
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} -C "${CMAKE_CURRENT_LIST_DIR}" describe --tags --long --match "?.*.*" --always
+        RESULT_VARIABLE GIT_DESCRIBE_RESULT
+        OUTPUT_VARIABLE GIT_DESCRIBE_REVISION
+        ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        )
+else()
+    message(WARNING "Could not find Git and/or `.git` folder")
+endif()
+
+if(GIT_DESCRIBE_RESULT EQUAL 0)
+    set(VLC_REVISION ${GIT_DESCRIBE_REVISION})
+else()
+    set(VLC_REVISION ${VLC_VERSION}-${VLC_VERSION_SUFFIX})
+endif()
+
+message(STATUS "VLC revision: ${VLC_REVISION}")
+
+set(VCS_TAG "${PACKAGE_VERSION}")
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/revision.c.in
+    ${DERIVED_SOURCES_DIR}/revision.c
+)
+
+#### Generate `vlc_about.h`
 add_custom_command(
     OUTPUT ${DERIVED_SOURCES_DIR}/vlc_about.h
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -218,7 +248,7 @@ add_custom_command(
 )
 add_custom_target(gen_vlc_about_h DEPENDS ${DERIVED_SOURCES_DIR}/vlc_about.h)
 
-# Generate `fourcc_tables.h`
+#### Generate `fourcc_tables.h`
 add_executable(fourcc_gen src/misc/fourcc_gen.c src/misc/fourcc_list.h include/vlc_fourcc.h)
 target_include_directories(fourcc_gen PRIVATE src)
 add_custom_command(
@@ -270,15 +300,15 @@ src/video_output/*.c
 
 # Remove source code files that have a `main()`
 list(REMOVE_ITEM vlccore_SOURCES
-${CMAKE_CURRENT_SOURCE_DIR}/src/playlist/test.c
-${CMAKE_CURRENT_SOURCE_DIR}/src/media_source/test.c
-${CMAKE_CURRENT_SOURCE_DIR}/src/misc/fourcc_gen.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/playlist/test.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/media_source/test.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/misc/fourcc_gen.c
 )
 
 if(APPLE)
     list(REMOVE_ITEM vlccore_SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/misc/update.c         # Needs gcrypt.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/misc/update_crypto.c  # Needs gcrypt.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/misc/update.c         # Needs gcrypt.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/misc/update_crypto.c  # Needs gcrypt.h
     )
 
     list(APPEND vlccore_SOURCES
@@ -305,12 +335,14 @@ add_library(vlccore
     ${vlccore_SOURCES}
     ${vlccore_PRIVATE_HEADERS}
     ${DERIVED_SOURCES_DIR}/fourcc_tables.h
+    ${DERIVED_SOURCES_DIR}/revision.c
 )
 
 add_dependencies(vlccore
     fourcc_tables_h
     gen_vlc_about_h
 )
+
 list(APPEND pluginsinclude_PUBLIC_HEADERS ${DERIVED_SOURCES_DIR}/vlc_about.h)
 
 target_include_directories(vlccore
@@ -422,44 +454,89 @@ BISON_TARGET(JSONGrammar modules/demux/json/grammar.y
 FLEX_TARGET(JSONLexer modules/demux/json/lexicon.l ${DERIVED_SOURCES_DIR}/lexicon.c)
 ADD_FLEX_BISON_DEPENDENCY(JSONLexer JSONGrammar)
 
-set(vlcmodules_PRIVATE_HEADERS
-modules/access/rtp/fmtp.h
-modules/access/rtp/rtp.h
-modules/access/rtp/sdp.h
-modules/access/rtp/srtp.h
-modules/access/rtp/vlc_dtls.h
+file(GLOB vlcmodules_PRIVATE_HEADERS CONFIGURE_DEPENDS
+modules/access/http/*.h*
+modules/access/mms/*.h*
+modules/access/rtp/*.h*
+#modules/access_output/*.h*   ## No header files
+modules/audio_filter/*.h*
+modules/audio_filter/channel_mixer/*.h*
+modules/audio_filter/converter/*.h*
+modules/audio_filter/resampler/*.h*
+modules/audio_filter/spatializer/*.h*
+#modules/audio_mixer/*.h*   ## No header files
+modules/codec/arib/*.h*
+modules/codec/avcodec/*.h*
+modules/codec/spudec/*.h*
+modules/codec/ttml/*.h*
+modules/codec/webvtt/*.h*
+modules/demux/adaptive/*.h*
+modules/demux/adaptive/encryption/*.h*
+modules/demux/adaptive/http/*.h*
+modules/demux/adaptive/logic/*.h*
+modules/demux/adaptive/mp4/*.h*
+modules/demux/adaptive/playlist/*.h*
+modules/demux/adaptive/plumbing/*.h*
+modules/demux/adaptive/tools/*.h*
+modules/demux/adaptive/xml/*.h*
+modules/demux/asf/*.h*
+modules/demux/avi/*.h*
+modules/demux/dash/*.h*
+modules/demux/dash/mp4/*.h*
+modules/demux/dash/mpd/*.h*
+#modules/demux/filter/*.h*   ## No header files
+modules/demux/hls/*.h*
+modules/demux/hls/playlist/*.h*
+modules/demux/json/*.h*
+modules/demux/mp4/*.h*
+modules/demux/mpeg/*.h*
+modules/demux/playlist/*.h*
+modules/demux/smooth/*.h*
+modules/demux/smooth/mp4/*.h*
+modules/demux/smooth/playlist/*.h*
+#modules/logger/*.h   ## No header files
+modules/meta_engine/*.h*
+modules/misc/addons/*.h*
+modules/misc/webservices/*.h*
+modules/mux/*.h*
+modules/mux/mp4/*.h*
+modules/mux/mpeg/*.h*
+#modules/notify/*.h*   ## No header files
+modules/packetizer/*.h*
+modules/spu/*.h*
+modules/spu/dynamicoverlay/*.h*
+#modules/stream_extractor/*.h*   ## No header files
+#modules/stream_filter/*.h*   ## No header files
+modules/stream_out/*.h*
+modules/stream_out/transcode/*.h*
+modules/stream_out/transcode/encoder/*.h*
+modules/video_filter/*.h*
+modules/video_filter/deinterlace/*.h*
+modules/video_filter/puzzle/*.h*
+modules/video_output/*.h*
+modules/video_output/opengl/*.h*
+#modules/video_splitter/*.h*   ## No header files
+modules/visualization/visual/*.h*
+)
 
-modules/codec/arib/substext.h
+list(APPEND vlcmodules_PRIVATE_HEADERS
+modules/access/cache.h
+modules/access/disc_helper.h
+modules/access/fs.h
+modules/access/smb_common.h
+modules/access/vlc_decklink.h
+modules/audio_output/volume.h
 modules/codec/atsc_a65.h
-modules/codec/avcodec/avcodec.h
-modules/codec/avcodec/avcommon.h
-modules/codec/avcodec/avcommon_compat.h
-modules/codec/avcodec/chroma.h
-modules/codec/avcodec/directx_va.h
-modules/codec/avcodec/va.h
-modules/codec/avcodec/va_surface.h
 modules/codec/cc.h
 modules/codec/cea708.h
-modules/codec/dmo/dmo.h
 modules/codec/hxxx_helper.h
+modules/codec/jpeg2000.h
+modules/codec/opus_header.h
 modules/codec/scte18.h
-modules/codec/spudec/spudec.h
 modules/codec/substext.h
-modules/codec/ttml/imageupdater.h
-modules/codec/ttml/ttml.h
-modules/codec/ttml/ttmlpes.h
+modules/codec/synchro.h
 modules/codec/vt_utils.h
-modules/codec/webvtt/css_bridge.h
-modules/codec/webvtt/css_parser.h
-modules/codec/webvtt/css_style.h
-modules/codec/webvtt/helpers.h
-modules/codec/webvtt/webvtt.h
-
 modules/keystore/list_util.h
-modules/spu/common.h
-modules/spu/dynamicoverlay/dynamicoverlay.h
-modules/spu/mosaic.h
-
 modules/video_chroma/copy.h
 modules/video_chroma/i420_rgb.h
 modules/video_chroma/i420_rgb_c.h
@@ -467,46 +544,50 @@ modules/video_chroma/i420_rgb_sse2.h
 modules/video_chroma/i420_yuy2.h
 modules/video_chroma/i422_yuy2.h
 modules/video_chroma/orient.h
-modules/video_filter/adjust_sat_hue.h
-modules/video_filter/deinterlace/algo_basic.h
-modules/video_filter/deinterlace/algo_ivtc.h
-modules/video_filter/deinterlace/algo_phosphor.h
-modules/video_filter/deinterlace/algo_x.h
-modules/video_filter/deinterlace/algo_yadif.h
-modules/video_filter/deinterlace/common.h
-modules/video_filter/deinterlace/deinterlace.h
-modules/video_filter/deinterlace/helpers.h
-modules/video_filter/deinterlace/merge.h
-modules/video_filter/deinterlace/yadif.h
-modules/video_filter/filter_event_info.h
-modules/video_filter/filter_picture.h
-modules/video_filter/gradfun.h
-modules/video_filter/hqdn3d.h
-modules/video_filter/puzzle/puzzle.h
-modules/video_filter/puzzle/puzzle_bezier.h
-modules/video_filter/puzzle/puzzle_lib.h
-modules/video_filter/puzzle/puzzle_mgt.h
-modules/video_filter/puzzle/puzzle_pce.h
-modules/video_output/opengl/egl_display.h
-modules/video_output/opengl/filter.h
-modules/video_output/opengl/filter_priv.h
-modules/video_output/opengl/filters.h
-modules/video_output/opengl/gl_api.h
-modules/video_output/opengl/gl_common.h
-modules/video_output/opengl/gl_scale.h
-modules/video_output/opengl/gl_util.h
-modules/video_output/opengl/importer.h
-modules/video_output/opengl/importer_priv.h
-modules/video_output/opengl/interop.h
-modules/video_output/opengl/interop_sw.h
-modules/video_output/opengl/picture.h
-modules/video_output/opengl/renderer.h
-modules/video_output/opengl/sampler.h
-modules/video_output/opengl/sub_renderer.h
-modules/video_output/opengl/vout_helper.h
 )
 
-set(vlcmodules_SOURCES
+file(GLOB vlcmodules_SOURCES CONFIGURE_DEPENDS
+modules/access/mms/*.c*
+modules/audio_filter/converter/*.c*
+modules/audio_filter/spatializer/*.c*
+modules/codec/spudec/*.c*
+modules/codec/ttml/*.c*
+modules/codec/webvtt/*.c*
+modules/demux/adaptive/*.c*
+modules/demux/adaptive/encryption/*.c*
+modules/demux/adaptive/http/*.c*
+modules/demux/adaptive/logic/*.c*
+modules/demux/adaptive/mp4/*.c*
+modules/demux/adaptive/playlist/*.c*
+modules/demux/adaptive/plumbing/*.c*
+modules/demux/adaptive/tools/*.c*
+modules/demux/adaptive/xml/*.c*
+modules/demux/asf/*.c*
+modules/demux/avi/*.c*
+modules/demux/dash/*.c*
+modules/demux/dash/mp4/*.c*
+modules/demux/dash/mpd/*.c*
+modules/demux/hls/*.c*
+modules/demux/hls/playlist/*.c*
+modules/demux/json/*.c*
+modules/demux/mp4/*.c*
+modules/demux/playlist/*.c*
+modules/demux/smooth/*.c*
+modules/demux/smooth/mp4/*.c*
+modules/demux/smooth/playlist/*.c*
+modules/misc/addons/*.c*
+modules/misc/playlist/*.c*
+modules/misc/webservices/*.c*
+modules/misc/xml/*.c*
+modules/mux/mp4/*.c*
+modules/spu/*.c*
+modules/spu/dynamicoverlay/*.c*
+modules/stream_out/transcode/*.c*
+modules/stream_out/transcode/encoder/*.c*
+modules/visualization/visual/*.c*
+)
+
+list(APPEND vlcmodules_SOURCES
 modules/access/amt.c
 modules/access/cache.c
 modules/access/concat.c
@@ -536,11 +617,6 @@ modules/access/http/tunnel.c
 modules/access/idummy.c
 modules/access/imem-access.c
 modules/access/imem.c
-modules/access/mms/asf.c
-modules/access/mms/buffer.c
-modules/access/mms/mms.c
-modules/access/mms/mmsh.c
-modules/access/mms/mmstu.c
 modules/access/rtp/ac3.c
 modules/access/rtp/datagram.c
 modules/access/rtp/h264.c
@@ -575,8 +651,6 @@ modules/audio_filter/channel_mixer/simple.c
 modules/audio_filter/channel_mixer/trivial.c
 modules/audio_filter/chorus_flanger.c
 modules/audio_filter/compressor.c
-modules/audio_filter/converter/format.c
-modules/audio_filter/converter/tospdif.c
 modules/audio_filter/equalizer.c
 modules/audio_filter/gain.c
 modules/audio_filter/karaoke.c
@@ -584,11 +658,6 @@ modules/audio_filter/normvol.c
 modules/audio_filter/param_eq.c
 modules/audio_filter/resampler/ugly.c
 modules/audio_filter/scaletempo.c
-modules/audio_filter/spatializer/allpass.cpp
-modules/audio_filter/spatializer/comb.cpp
-modules/audio_filter/spatializer/denormals.c
-modules/audio_filter/spatializer/revmodel.cpp
-modules/audio_filter/spatializer/spatializer.cpp
 modules/audio_filter/stereo_pan.c
 modules/audio_filter/stereo_widen.c
 modules/audio_mixer/float.c
@@ -617,8 +686,6 @@ modules/codec/rtpvideo.c
 modules/codec/scte18.c
 modules/codec/scte27.c
 modules/codec/spdif.c
-modules/codec/spudec/parse.c
-modules/codec/spudec/spudec.c
 modules/codec/stl.c
 modules/codec/subsdec.c
 modules/codec/substx3g.c
@@ -627,163 +694,35 @@ modules/codec/svcdsub.c
 modules/codec/t140.c
 modules/codec/telx.c
 modules/codec/textst.c
-modules/codec/ttml/substtml.c
-modules/codec/ttml/ttml.c
 modules/codec/uleaddvaudio.c
-## modules/codec/webvtt/CSSGrammar.c
-## modules/codec/webvtt/CSSLexer.c
-modules/codec/webvtt/css_parser.c
-modules/codec/webvtt/css_style.c
-modules/codec/webvtt/encvtt.c
-modules/codec/webvtt/subsvtt.c
-modules/codec/webvtt/webvtt.c
-modules/control/cli/cli.c
-modules/control/cli/player.c
-modules/control/cli/playlist.c
 modules/control/dummy.c
 modules/control/gestures.c
 modules/control/hotkeys.c
 modules/control/motionlib.c
-modules/demux/adaptive/ID.cpp
-modules/demux/adaptive/PlaylistManager.cpp
-modules/demux/adaptive/SegmentTracker.cpp
-modules/demux/adaptive/SharedResources.cpp
-modules/demux/adaptive/StreamFormat.cpp
-modules/demux/adaptive/Streams.cpp
-modules/demux/adaptive/adaptive.cpp
-modules/demux/adaptive/encryption/CommonEncryption.cpp
-modules/demux/adaptive/encryption/Keyring.cpp
-modules/demux/adaptive/http/AuthStorage.cpp
-modules/demux/adaptive/http/BytesRange.cpp
-modules/demux/adaptive/http/Chunk.cpp
-modules/demux/adaptive/http/ConnectionParams.cpp
-modules/demux/adaptive/http/Downloader.cpp
-modules/demux/adaptive/http/HTTPConnection.cpp
-modules/demux/adaptive/http/HTTPConnectionManager.cpp
-modules/demux/adaptive/logic/AbstractAdaptationLogic.cpp
-modules/demux/adaptive/logic/AlwaysBestAdaptationLogic.cpp
-modules/demux/adaptive/logic/AlwaysLowestAdaptationLogic.cpp
-modules/demux/adaptive/logic/BufferingLogic.cpp
-modules/demux/adaptive/logic/NearOptimalAdaptationLogic.cpp
-modules/demux/adaptive/logic/PredictiveAdaptationLogic.cpp
-modules/demux/adaptive/logic/RateBasedAdaptationLogic.cpp
-modules/demux/adaptive/logic/Representationselectors.cpp
-modules/demux/adaptive/logic/RoundRobinLogic.cpp
-modules/demux/adaptive/mp4/AtomsReader.cpp
-modules/demux/adaptive/playlist/BaseAdaptationSet.cpp
-modules/demux/adaptive/playlist/BasePeriod.cpp
-modules/demux/adaptive/playlist/BasePlaylist.cpp
-modules/demux/adaptive/playlist/BaseRepresentation.cpp
-modules/demux/adaptive/playlist/CodecDescription.cpp
-modules/demux/adaptive/playlist/CommonAttributesElements.cpp
-modules/demux/adaptive/playlist/Inheritables.cpp
-modules/demux/adaptive/playlist/Role.cpp
-modules/demux/adaptive/playlist/Segment.cpp
-modules/demux/adaptive/playlist/SegmentBase.cpp
-modules/demux/adaptive/playlist/SegmentBaseType.cpp
-modules/demux/adaptive/playlist/SegmentChunk.cpp
-modules/demux/adaptive/playlist/SegmentInformation.cpp
-modules/demux/adaptive/playlist/SegmentList.cpp
-modules/demux/adaptive/playlist/SegmentTemplate.cpp
-modules/demux/adaptive/playlist/SegmentTimeline.cpp
-modules/demux/adaptive/playlist/Url.cpp
-modules/demux/adaptive/plumbing/CommandsQueue.cpp
-modules/demux/adaptive/plumbing/Demuxer.cpp
-modules/demux/adaptive/plumbing/FakeESOut.cpp
-modules/demux/adaptive/plumbing/FakeESOutID.cpp
-modules/demux/adaptive/plumbing/SourceStream.cpp
-modules/demux/adaptive/tools/Conversions.cpp
-modules/demux/adaptive/tools/FormatNamespace.cpp
-modules/demux/adaptive/tools/Helper.cpp
-modules/demux/adaptive/tools/Retrieve.cpp
-modules/demux/adaptive/xml/DOMHelper.cpp
-modules/demux/adaptive/xml/DOMParser.cpp
-modules/demux/adaptive/xml/Node.cpp
 modules/demux/aiff.c
-modules/demux/asf/asf.c
-modules/demux/asf/asfpacket.c
-modules/demux/asf/libasf.c
 modules/demux/au.c
-modules/demux/avi/avi.c
-modules/demux/avi/libavi.c
 modules/demux/caf.c
 modules/demux/cdg.c
-modules/demux/dash/DASHManager.cpp
-modules/demux/dash/DASHStream.cpp
-modules/demux/dash/mp4/IndexReader.cpp
-modules/demux/dash/mpd/AdaptationSet.cpp
-modules/demux/dash/mpd/ContentDescription.cpp
-modules/demux/dash/mpd/DASHCommonAttributesElements.cpp
-modules/demux/dash/mpd/DASHSegment.cpp
-modules/demux/dash/mpd/IsoffMainParser.cpp
-modules/demux/dash/mpd/MPD.cpp
-modules/demux/dash/mpd/Profile.cpp
-modules/demux/dash/mpd/ProgramInformation.cpp
-modules/demux/dash/mpd/Representation.cpp
-modules/demux/dash/mpd/TemplatedUri.cpp
 modules/demux/demuxdump.c
 modules/demux/directory.c
 modules/demux/dmxmus.c
 modules/demux/filter/noseek.c
 modules/demux/flac.c
-modules/demux/hls/HLSManager.cpp
-modules/demux/hls/HLSStreams.cpp
-modules/demux/hls/playlist/HLSRepresentation.cpp
-modules/demux/hls/playlist/HLSSegment.cpp
-modules/demux/hls/playlist/M3U8.cpp
-modules/demux/hls/playlist/Parser.cpp
-modules/demux/hls/playlist/Tags.cpp
 modules/demux/hx.c
 modules/demux/image.c
-## modules/demux/json/grammar.c
-## modules/demux/json/lexicon.c
-modules/demux/json/json.c
 modules/demux/mjpeg.c
 modules/demux/mock.c
-modules/demux/mp4/attachments.c
-modules/demux/mp4/essetup.c
-modules/demux/mp4/fragments.c
-modules/demux/mp4/heif.c
-modules/demux/mp4/libmp4.c
-modules/demux/mp4/meta.c
-modules/demux/mp4/mp4.c
 modules/demux/mpeg/es.c
 modules/demux/mpeg/h26x.c
 modules/demux/mpeg/mpgv.c
 modules/demux/mpeg/ps.c
 modules/demux/nsv.c
 modules/demux/nuv.c
-modules/demux/playlist/asx.c
-modules/demux/playlist/b4s.c
-modules/demux/playlist/bdmv.c
-modules/demux/playlist/dvb.c
-modules/demux/playlist/ifo.c
-modules/demux/playlist/itml.c
-modules/demux/playlist/m3u.c
-modules/demux/playlist/playlist.c
-modules/demux/playlist/pls.c
-modules/demux/playlist/podcast.c
-modules/demux/playlist/qtl.c
-modules/demux/playlist/ram.c
-modules/demux/playlist/sgimb.c
-modules/demux/playlist/wms.c
-modules/demux/playlist/wpl.c
-modules/demux/playlist/xspf.c
 modules/demux/pva.c
 modules/demux/rawaud.c
 modules/demux/rawdv.c
 modules/demux/rawvid.c
 modules/demux/smf.c
-modules/demux/smooth/SmoothManager.cpp
-modules/demux/smooth/SmoothStream.cpp
-modules/demux/smooth/mp4/SmoothIndexReader.cpp
-modules/demux/smooth/playlist/CodecParameters.cpp
-modules/demux/smooth/playlist/ForgedInitSegment.cpp
-modules/demux/smooth/playlist/Manifest.cpp
-modules/demux/smooth/playlist/MemoryChunk.cpp
-modules/demux/smooth/playlist/QualityLevel.cpp
-modules/demux/smooth/playlist/SmoothParser.cpp
-modules/demux/smooth/playlist/SmoothSegment.cpp
 modules/demux/stl.c
 modules/demux/subtitle.c
 modules/demux/tta.c
@@ -805,26 +744,14 @@ modules/logger/file.c
 modules/logger/json.c
 modules/logger/syslog.c
 modules/meta_engine/folder.c
-modules/misc/addons/fsstorage.c
-modules/misc/addons/vorepository.c
 modules/misc/audioscrobbler.c
 modules/misc/fingerprinter.c
-modules/misc/playlist/export.c
-modules/misc/playlist/html.c
-modules/misc/playlist/m3u.c
-modules/misc/playlist/xspf.c
 modules/misc/securetransport.c
 modules/misc/stats.c
-modules/misc/webservices/acoustid.c
-modules/misc/webservices/json.c
-modules/misc/webservices/musicbrainz.c
-modules/misc/xml/libxml.c
 modules/mux/asf.c
 modules/mux/avi.c
 modules/mux/dummy.c
 modules/mux/extradata.c
-modules/mux/mp4/libmp4mux.c
-modules/mux/mp4/mp4.c
 modules/mux/mpeg/pes.c
 modules/mux/mpeg/ps.c
 modules/mux/mpeg/repack.c
@@ -854,17 +781,6 @@ modules/packetizer/mpegvideo.c
 modules/packetizer/vc1.c
 modules/services_discovery/podcast.c
 modules/services_discovery/sap.c
-modules/spu/audiobargraph_v.c
-modules/spu/dynamicoverlay/dynamicoverlay.c
-modules/spu/dynamicoverlay/dynamicoverlay_buffer.c
-modules/spu/dynamicoverlay/dynamicoverlay_commands.c
-modules/spu/dynamicoverlay/dynamicoverlay_list.c
-modules/spu/dynamicoverlay/dynamicoverlay_queue.c
-modules/spu/logo.c
-modules/spu/marq.c
-modules/spu/mosaic.c
-modules/spu/rss.c
-modules/spu/subsdelay.c
 modules/stream_filter/adf.c
 modules/stream_filter/cache_block.c
 modules/stream_filter/cache_read.c
@@ -894,16 +810,6 @@ modules/stream_out/setid.c
 modules/stream_out/smem.c
 modules/stream_out/standard.c
 modules/stream_out/stats.c
-modules/stream_out/transcode/audio.c
-modules/stream_out/transcode/encoder/audio.c
-modules/stream_out/transcode/encoder/encoder.c
-modules/stream_out/transcode/encoder/spu.c
-modules/stream_out/transcode/encoder/video.c
-modules/stream_out/transcode/pcr_helper.c
-modules/stream_out/transcode/pcr_sync.c
-modules/stream_out/transcode/spu.c
-modules/stream_out/transcode/transcode.c
-modules/stream_out/transcode/video.c
 modules/stream_out/udp.c
 modules/text_renderer/tdummy.c
 modules/video_chroma/chain.c
@@ -1002,10 +908,6 @@ modules/video_output/wextern.c
 modules/video_output/yuv.c
 modules/video_splitter/clone.c
 modules/video_splitter/wall.c
-modules/visualization/visual/effects.c
-modules/visualization/visual/fft.c
-modules/visualization/visual/visual.c
-modules/visualization/visual/window.c
 )
 
 set(vlcmodules_X86_SOURCES
@@ -1070,6 +972,9 @@ modules/access/screen/screen.c
 modules/access/vcd/cdrom.c  ## Needs IOKit
 modules/access/vcd/vcd.c
 modules/audio_output/auhal.c
+modules/control/cli/cli.c
+modules/control/cli/player.c
+modules/control/cli/playlist.c
 modules/gui/ncurses.c
 modules/misc/inhibit/iokit-inhibit.c  ## Needs IOKit
 modules/notify/osx_notifications.m  ## Needs Cocoa.h
@@ -1080,6 +985,7 @@ modules/video_output/window_macosx.m  ## Needs Cocoa.h
 )
 ## UIKit
 set(vlcmodules_APPLE_IOS_SOURCES
+modules/audio_output/audiounit_ios.m  ## CoreAudio + AVFoundation
 modules/misc/inhibit/uikit-inhibit.m  ## Needs UIKit.h
 modules/video_output/apple/VLCOpenGLES2VideoView.m  ## Needs UIKit.h
 modules/video_output/apple/VLCVideoUIView.m  ## Needs UIKit.h
@@ -1155,6 +1061,11 @@ set_property(SOURCE
     PLUGIN_PLAIN
 )
 
+target_compile_definitions(vlcmodules PRIVATE
+    HAVE_CONFIG_H
+    _INTL_REDIRECT_MACROS
+)
+
 if(APPLE)
     target_compile_definitions(vlcmodules PRIVATE
         GL_SILENCE_DEPRECATION
@@ -1163,6 +1074,7 @@ if(APPLE)
     )
 
     set_source_files_properties(
+        modules/audio_output/audiounit_ios.m
         modules/text_renderer/nsspeechsynthesizer.m
         modules/video_filter/ci_filters.m
         modules/video_output/macosx.m
@@ -1200,7 +1112,6 @@ target_link_libraries(vlcmodules
 
 set_target_properties(vlcmodules PROPERTIES
     VERSION ${VLC_VERSION}
-    MACOSX_FRAMEWORK_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.vlcmodules"
     XCODE_ATTRIBUTE_ARCHS "\$(inherited)"
     XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "\$(inherited)"
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.vlcmodules"
@@ -1214,6 +1125,7 @@ if(BUILD_SHARED_LIBS)
         FRAMEWORK TRUE
         FRAMEWORK_VERSION A
         MACOSX_FRAMEWORK_BUNDLE_VERSION ${VLC_VERSION}
+        MACOSX_FRAMEWORK_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.vlcmodules"
         MACOSX_FRAMEWORK_SHORT_VERSION_STRING ${VLC_VERSION}
     )
 endif()
@@ -1231,22 +1143,8 @@ add_library(VLC::vlcmodules ALIAS vlcmodules)
 # lib ==> libvlc
 # -----------------------------------------------------------------------------
 
-# Only needed for libvlc_version.h.in
-set(VERSION_MAJOR ${VLC_VERSION_MAJOR})
-set(VERSION_MINOR ${VLC_VERSION_MINOR})
-set(VERSION_REVISION ${VLC_VERSION_REVISION})
-
-configure_file(
-    ${CMAKE_SOURCE_DIR}/include/vlc/libvlc_version.h.in
-    ${DERIVED_SOURCES_DIR}/libvlc_version.h
-)
-
 file(GLOB libvlc_SOURCES CONFIGURE_DEPENDS lib/*.c)
 file(GLOB libvlc_PRIVATE_HEADERS CONFIGURE_DEPENDS lib/*.h)
-
-if(BUILD_SHARED_LIBS)
-    list(APPEND vlc_SOURCES ../src/revision.c)
-endif()
 
 source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR}/lib
     FILES ${libvlc_SOURCES} ${libvlc_PRIVATE_HEADERS})
@@ -1255,7 +1153,6 @@ add_library(libvlc
     ${libvlc_SOURCES}
     ${libvlc_PRIVATE_HEADERS}
     ${PUBLIC_HEADERS}
-    ${DERIVED_SOURCES_DIR}/libvlc_version.h
     ${pluginsinclude_PUBLIC_HEADERS}
 )
 
@@ -1266,19 +1163,19 @@ endif()
 if(NOT HAVE_STDCKDINT_H)
     target_include_directories(libvlc PRIVATE compat/stdckdint)
 endif()
-target_compile_definitions(libvlc PRIVATE HAVE_CONFIG_H)
-if(APPLE)
-    target_compile_definitions(libvlc PRIVATE _INTL_REDIRECT_MACROS)
-endif()
+target_compile_definitions(libvlc PRIVATE
+    HAVE_CONFIG_H
+    _INTL_REDIRECT_MACROS
+)
 
 set(libvlc_PUBLIC_LIBRARIES VLC::vlcmodules)
 target_link_libraries(libvlc PUBLIC ${libvlc_PUBLIC_LIBRARIES})
 
 set_target_properties(libvlc PROPERTIES
     PREFIX ""
-    PUBLIC_HEADER "${PUBLIC_HEADERS};${DERIVED_SOURCES_DIR}/libvlc_version.h"
+    PUBLIC_HEADER "${PUBLIC_HEADERS}"
+    SOVERSION ${LIBVLC_ABI_MAJOR}.${LIBVLC_ABI_MINOR}.${LIBVLC_ABI_MICRO}
     VERSION ${VLC_VERSION}
-    MACOSX_FRAMEWORK_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.libvlc"
     XCODE_ATTRIBUTE_ARCHS "\$(inherited)"
     XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "\$(inherited)"
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.libvlc"
@@ -1292,6 +1189,7 @@ if(APPLE AND BUILD_SHARED_LIBS)
         FRAMEWORK TRUE
         FRAMEWORK_VERSION A
         MACOSX_FRAMEWORK_BUNDLE_VERSION ${VLC_VERSION}
+        MACOSX_FRAMEWORK_IDENTIFIER "${BUNLDE_IDENTIFIER_PREFIX}.libvlc"
         MACOSX_FRAMEWORK_SHORT_VERSION_STRING ${VLC_VERSION}
         OUTPUT_NAME vlc
     )
@@ -1312,9 +1210,9 @@ add_library(VLC::libvlc ALIAS libvlc)
 # Platform specific apps
 # -----------------------------------------------------------------------------
 
-# if(APPLE)
-#     include(PlatformMac.cmake)
-# endif()
+if(APPLE)
+    include(PlatformMac.cmake)
+endif()
 
 # -----------------------------------------------------------------------------
 # Other VLC libraries

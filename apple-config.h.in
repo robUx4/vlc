@@ -289,9 +289,6 @@
 /* Define to 1 if you have gmtime_r function */
 #define HAVE_GMTIME_R 1
 
-/* Define to 1 if the system has the type `IApplicationData2'. */
-/* #undef HAVE_IAPPLICATIONDATA2 */
-
 /* Define if you have the iconv() function and it works. */
 #define HAVE_ICONV 1
 
@@ -355,9 +352,6 @@
 /* Define to 1 if you have the <libavformat/avio.h> header file. */
 /* #undef HAVE_LIBAVFORMAT_AVIO_H */
 
-/* Define to 1 if you have the <libavutil/avutil.h> header file. */
-/* #undef HAVE_LIBAVUTIL_AVUTIL_H */
-
 /* Define to 1 if you have the <libbpg.h> header file. */
 /* #undef HAVE_LIBBPG_H */
 
@@ -370,8 +364,8 @@
 /* Define to 1 if libplacebo is enabled. */
 /* #undef HAVE_LIBPLACEBO */
 
-/* Define to 1 if you have the <libswscale/swscale.h> header file. */
-/* #undef HAVE_LIBSWSCALE_SWSCALE_H */
+/* Define to 1 if <libplacebo/opengl.h> is available. */
+/* #undef HAVE_LIBPLACEBO_GL */
 
 /* Define to 1 if you have the libvorbis */
 /* #undef HAVE_LIBVORBIS */
@@ -424,8 +418,8 @@
 /* Define to 1 if you have the `mmap' function. */
 #define HAVE_MMAP 1
 
-/* Define to 1 if you have the <mpcdec/mpcdec.h> header file. */
-/* #undef HAVE_MPCDEC_MPCDEC_H */
+/* Define to 1 if you have the <mpc/mpcdec.h> header file. */
+/* #undef HAVE_MPC_MPCDEC_H */
 
 /* Define to 1 if you have the NANF function */
 #define HAVE_NANF 1
@@ -520,9 +514,6 @@
 
 /* Define to 1 if you have the <SLES/OpenSLES.h> header file. */
 /* #undef HAVE_SLES_OPENSLES_H */
-
-/* Define to 1 if you have the <soundcard.h> header file. */
-/* #undef HAVE_SOUNDCARD_H */
 
 /* Define to 1 if sparkle is enabled. */
 /* #undef HAVE_SPARKLE */
@@ -670,8 +661,9 @@
 #define HAVE_VASPRINTF 1
 
 /* Define to 1 if you have the <VideoToolbox/VideoToolbox.h> header file. */
+#if defined(__APPLE__)
 #define HAVE_VIDEOTOOLBOX_VIDEOTOOLBOX_H 1
-
+#endif
 /* Define to 1 if you have the `vmsplice' function. */
 /* #undef HAVE_VMSPLICE */
 
@@ -711,6 +703,15 @@
 
 /* Dynamic object extension */
 #define LIBEXT ".dylib"
+
+/* libvlc version major number */
+#define LIBVLC_ABI_MAJOR 12
+
+/* libvlc version micro number */
+#define LIBVLC_ABI_MICRO 0
+
+/* libvlc version minor number */
+#define LIBVLC_ABI_MINOR 0
 
 /* Define to the sub-directory where libtool stores uninstalled libraries. */
 #define LT_OBJDIR ".libs/"
@@ -863,7 +864,7 @@
 #define VERSION_MESSAGE "@VLC_VERSION@-@VLC_VERSION_SUFFIX@ Otto Chriek"
 
 /* compiler */
-#define VLC_COMPILER "InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+#define VLC_COMPILER "VLC_COMPILER"
 
 /* user who ran configure */
 #define VLC_COMPILE_BY "VLC_COMPILE_BY"
