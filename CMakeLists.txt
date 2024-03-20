@@ -241,12 +241,14 @@ configure_file(
 
 #### Generate `vlc_about.h`
 add_custom_command(
-    OUTPUT ${DERIVED_SOURCES_DIR}/vlc_about.h
+    OUTPUT ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMAND ./gen_vlc_about.sh ${DERIVED_SOURCES_DIR}/vlc_about.h
+    COMMAND ./buildsystem/gen-vlc-about.py
+        ${CMAKE_CURRENT_SOURCE_DIR}/COPYING ${CMAKE_CURRENT_SOURCE_DIR}/THANKS ${CMAKE_CURRENT_SOURCE_DIR}/AUTHORS
+        ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h
     VERBATIM
 )
-add_custom_target(gen_vlc_about_h DEPENDS ${DERIVED_SOURCES_DIR}/vlc_about.h)
+add_custom_target(gen_vlc_about_h DEPENDS ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h)
 
 #### Generate `fourcc_tables.h`
 add_executable(fourcc_gen src/misc/fourcc_gen.c src/misc/fourcc_list.h include/vlc_fourcc.h)
@@ -343,7 +345,7 @@ add_dependencies(vlccore
     gen_vlc_about_h
 )
 
-list(APPEND pluginsinclude_PUBLIC_HEADERS ${DERIVED_SOURCES_DIR}/vlc_about.h)
+list(APPEND pluginsinclude_PUBLIC_HEADERS ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h)
 
 target_include_directories(vlccore
     PRIVATE src
@@ -435,7 +437,7 @@ if (CMAKE_HOST_SYSTEM_NAME MATCHES "Darwin")
     endif()
 endif()
 
-find_package(BISON 3.0 REQUIRED)
+find_package(BISON 2.3 REQUIRED)
 find_package(FLEX REQUIRED)
 
 BISON_TARGET(CSSGrammar modules/codec/webvtt/CSSGrammar.y
@@ -782,7 +784,6 @@ modules/packetizer/vc1.c
 modules/services_discovery/podcast.c
 modules/services_discovery/sap.c
 modules/stream_filter/adf.c
-modules/stream_filter/cache_block.c
 modules/stream_filter/cache_read.c
 modules/stream_filter/decomp.c
 modules/stream_filter/hds/hds.c
@@ -952,9 +953,11 @@ list(APPEND vlcmodules_SOURCES
 modules/access/avcapture.m
 modules/audio_output/coreaudio_common.c
 modules/codec/audiotoolbox_midi.c
-modules/codec/videotoolbox.c
+modules/codec/videotoolbox/dpb.c
+modules/codec/videotoolbox/pacer.c
+modules/codec/videotoolbox/decoder.c
+modules/codec/videotoolbox/encoder.c
 modules/codec/vt_utils.c
-modules/control/unimotion.c
 modules/keystore/keychain.m
 modules/services_discovery/bonjour.m
 modules/video_chroma/cvpx.c
@@ -1157,12 +1160,6 @@ add_library(libvlc
 )
 
 target_include_directories(libvlc PRIVATE lib)
-if(NOT HAVE_STDBIT_H)
-    target_include_directories(libvlc PRIVATE compat/stdbit)
-endif()
-if(NOT HAVE_STDCKDINT_H)
-    target_include_directories(libvlc PRIVATE compat/stdckdint)
-endif()
 target_compile_definitions(libvlc PRIVATE
     HAVE_CONFIG_H
     _INTL_REDIRECT_MACROS
