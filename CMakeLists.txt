@@ -413,29 +413,29 @@ add_library(VLC::vlccore ALIAS vlccore)
 # modules
 # -----------------------------------------------------------------------------
 
-if (CMAKE_HOST_SYSTEM_NAME MATCHES "Darwin")
-    execute_process(
-        COMMAND brew --prefix bison
-        RESULT_VARIABLE BREW_BISON
-        OUTPUT_VARIABLE BREW_BISON_PREFIX
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
-    if (BREW_BISON EQUAL 0 AND EXISTS "${BREW_BISON_PREFIX}")
-        message(STATUS "Found Bison keg installed by Homebrew at ${BREW_BISON_PREFIX}")
-        set(BISON_EXECUTABLE "${BREW_BISON_PREFIX}/bin/bison" CACHE PATH "Bison executable")
-    endif()
+# if (CMAKE_HOST_SYSTEM_NAME MATCHES "Darwin")
+#     execute_process(
+#         COMMAND brew --prefix bison
+#         RESULT_VARIABLE BREW_BISON
+#         OUTPUT_VARIABLE BREW_BISON_PREFIX
+#         OUTPUT_STRIP_TRAILING_WHITESPACE
+#     )
+#     if (BREW_BISON EQUAL 0 AND EXISTS "${BREW_BISON_PREFIX}")
+#         message(STATUS "Found Bison keg installed by Homebrew at ${BREW_BISON_PREFIX}")
+#         set(BISON_EXECUTABLE "${BREW_BISON_PREFIX}/bin/bison" CACHE PATH "Bison executable")
+#     endif()
 
-    execute_process(
-        COMMAND brew --prefix flex
-        RESULT_VARIABLE BREW_FLEX
-        OUTPUT_VARIABLE BREW_FLEX_PREFIX
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-    )
-    if (BREW_FLEX EQUAL 0 AND EXISTS "${BREW_FLEX_PREFIX}")
-        message(STATUS "Found Flex keg installed by Homebrew at ${BREW_FLEX_PREFIX}")
-        set(FLEX_EXECUTABLE "${BREW_FLEX_PREFIX}/bin/flex" CACHE PATH "Flex executable")
-    endif()
-endif()
+#     execute_process(
+#         COMMAND brew --prefix flex
+#         RESULT_VARIABLE BREW_FLEX
+#         OUTPUT_VARIABLE BREW_FLEX_PREFIX
+#         OUTPUT_STRIP_TRAILING_WHITESPACE
+#     )
+#     if (BREW_FLEX EQUAL 0 AND EXISTS "${BREW_FLEX_PREFIX}")
+#         message(STATUS "Found Flex keg installed by Homebrew at ${BREW_FLEX_PREFIX}")
+#         set(FLEX_EXECUTABLE "${BREW_FLEX_PREFIX}/bin/flex" CACHE PATH "Flex executable")
+#     endif()
+# endif()
 
 find_package(BISON 2.3 REQUIRED)
 find_package(FLEX REQUIRED)
@@ -443,7 +443,8 @@ find_package(FLEX REQUIRED)
 BISON_TARGET(CSSGrammar modules/codec/webvtt/CSSGrammar.y
     ${DERIVED_SOURCES_DIR}/CSSGrammar.c
     DEFINES_FILE ${DERIVED_SOURCES_DIR}/CSSGrammar.h
-    COMPILE_FLAGS "-y -d -Wno-yacc"
+    COMPILE_FLAGS "-y -d"
+    # COMPILE_FLAGS "-y -d -Wno-yacc"
 )
 FLEX_TARGET(CSSLexer modules/codec/webvtt/CSSLexer.l ${DERIVED_SOURCES_DIR}/CSSLexer.c)
 ADD_FLEX_BISON_DEPENDENCY(CSSLexer CSSGrammar)
@@ -451,7 +452,8 @@ ADD_FLEX_BISON_DEPENDENCY(CSSLexer CSSGrammar)
 BISON_TARGET(JSONGrammar modules/demux/json/grammar.y
     ${DERIVED_SOURCES_DIR}/grammar.c
     DEFINES_FILE ${DERIVED_SOURCES_DIR}/grammar.h
-    COMPILE_FLAGS "-y -d -Wno-yacc"
+    COMPILE_FLAGS "-y -d"
+    # COMPILE_FLAGS "-y -d -Wno-yacc"
 )
 FLEX_TARGET(JSONLexer modules/demux/json/lexicon.l ${DERIVED_SOURCES_DIR}/lexicon.c)
 ADD_FLEX_BISON_DEPENDENCY(JSONLexer JSONGrammar)
