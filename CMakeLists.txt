@@ -437,26 +437,28 @@ add_library(VLC::vlccore ALIAS vlccore)
 #     endif()
 # endif()
 
-find_package(BISON 2.3 REQUIRED)
-find_package(FLEX REQUIRED)
+find_package(BISON 3.0)
+find_package(FLEX)
 
-BISON_TARGET(CSSGrammar modules/codec/webvtt/CSSGrammar.y
-    ${DERIVED_SOURCES_DIR}/CSSGrammar.c
-    DEFINES_FILE ${DERIVED_SOURCES_DIR}/CSSGrammar.h
-    COMPILE_FLAGS "-y -d"
-    # COMPILE_FLAGS "-y -d -Wno-yacc"
-)
-FLEX_TARGET(CSSLexer modules/codec/webvtt/CSSLexer.l ${DERIVED_SOURCES_DIR}/CSSLexer.c)
-ADD_FLEX_BISON_DEPENDENCY(CSSLexer CSSGrammar)
+if(BISON_FOUND AND FLEX_FOUND)
+    BISON_TARGET(CSSGrammar modules/codec/webvtt/CSSGrammar.y
+        ${DERIVED_SOURCES_DIR}/CSSGrammar.c
+        DEFINES_FILE ${DERIVED_SOURCES_DIR}/CSSGrammar.h
+        # COMPILE_FLAGS "-y"
+        # COMPILE_FLAGS "-y -d -Wno-yacc"
+    )
+    FLEX_TARGET(CSSLexer modules/codec/webvtt/CSSLexer.l ${DERIVED_SOURCES_DIR}/CSSLexer.c)
+    ADD_FLEX_BISON_DEPENDENCY(CSSLexer CSSGrammar)
 
-BISON_TARGET(JSONGrammar modules/demux/json/grammar.y
-    ${DERIVED_SOURCES_DIR}/grammar.c
-    DEFINES_FILE ${DERIVED_SOURCES_DIR}/grammar.h
-    COMPILE_FLAGS "-y -d"
-    # COMPILE_FLAGS "-y -d -Wno-yacc"
-)
-FLEX_TARGET(JSONLexer modules/demux/json/lexicon.l ${DERIVED_SOURCES_DIR}/lexicon.c)
-ADD_FLEX_BISON_DEPENDENCY(JSONLexer JSONGrammar)
+    BISON_TARGET(JSONGrammar modules/demux/json/grammar.y
+        ${DERIVED_SOURCES_DIR}/grammar.c
+        DEFINES_FILE ${DERIVED_SOURCES_DIR}/grammar.h
+        # COMPILE_FLAGS "-y"
+        # COMPILE_FLAGS "-y -d -Wno-yacc"
+    )
+    FLEX_TARGET(JSONLexer modules/demux/json/lexicon.l ${DERIVED_SOURCES_DIR}/lexicon.c)
+    ADD_FLEX_BISON_DEPENDENCY(JSONLexer JSONGrammar)
+endif()
 
 file(GLOB vlcmodules_PRIVATE_HEADERS CONFIGURE_DEPENDS
 modules/access/http/*.h*
@@ -472,7 +474,6 @@ modules/audio_filter/spatializer/*.h*
 modules/codec/arib/*.h*
 modules/codec/avcodec/*.h*
 modules/codec/spudec/*.h*
-modules/codec/ttml/*.h*
 modules/codec/webvtt/*.h*
 modules/demux/adaptive/*.h*
 modules/demux/adaptive/encryption/*.h*
@@ -555,8 +556,6 @@ modules/access/mms/*.c*
 modules/audio_filter/converter/*.c*
 modules/audio_filter/spatializer/*.c*
 modules/codec/spudec/*.c*
-modules/codec/ttml/*.c*
-modules/codec/webvtt/*.c*
 modules/demux/adaptive/*.c*
 modules/demux/adaptive/encryption/*.c*
 modules/demux/adaptive/http/*.c*
@@ -590,6 +589,22 @@ modules/stream_out/transcode/*.c*
 modules/stream_out/transcode/encoder/*.c*
 modules/visualization/visual/*.c*
 )
+
+if(BISON_FOUND AND FLEX_FOUND)
+list(APPEND vlcmodules_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/demux/ttml.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/ttml/encttml.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/ttml/genttml.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/ttml/substtml.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/ttml/ttml.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/css_parser.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/css_style.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/encvtt.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/subsvtt.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/webvtt.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/demux/webvtt.c
+)
+endif()
 
 list(APPEND vlcmodules_SOURCES
 modules/access/amt.c
@@ -730,13 +745,11 @@ modules/demux/smf.c
 modules/demux/stl.c
 modules/demux/subtitle.c
 modules/demux/tta.c
-modules/demux/ttml.c
 modules/demux/ty.c
 modules/demux/vc1.c
 modules/demux/vobsub.c
 modules/demux/voc.c
 modules/demux/wav.c
-modules/demux/webvtt.c
 modules/demux/xa.c
 modules/demux/xiph_metadata.c
 modules/demux/ytdl.c
