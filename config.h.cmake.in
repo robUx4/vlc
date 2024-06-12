@@ -16,13 +16,13 @@
 #cmakedefine CAN_COMPILE_SSSE3
 
 /* The ./configure command line */
-#cmakedefine CONFIGURE_LINE
+#cmakedefine CONFIGURE_LINE "@CONFIGURE_LINE@"
 
 /* Copyright string */
-#cmakedefine COPYRIGHT_MESSAGE
+#cmakedefine COPYRIGHT_MESSAGE "@COPYRIGHT_MESSAGE@"
 
 /* The copyright years */
-#cmakedefine COPYRIGHT_YEARS
+#cmakedefine COPYRIGHT_YEARS "@COPYRIGHT_YEARS@"
 
 /* Default font family */
 #cmakedefine DEFAULT_FAMILY
@@ -439,16 +439,16 @@
 #cmakedefine ICONV_CONST
 
 /* Dynamic object extension */
-#cmakedefine LIBEXT
+#define LIBEXT "@CMAKE_SHARED_LIBRARY_SUFFIX@"
 
 /* libvlc version major number */
-#cmakedefine LIBVLC_ABI_MAJOR
+#define LIBVLC_ABI_MAJOR @LIBVLC_ABI_MAJOR@
 
 /* libvlc version micro number */
-#cmakedefine LIBVLC_ABI_MICRO
+#define LIBVLC_ABI_MICRO @LIBVLC_ABI_MICRO@
 
 /* libvlc version minor number */
-#cmakedefine LIBVLC_ABI_MINOR
+#define LIBVLC_ABI_MINOR @LIBVLC_ABI_MINOR@
 
 /* Define within the LibVLC source code tree. */
 #define LIBVLC_INTERNAL_
@@ -478,31 +478,31 @@
 #cmakedefine OPTIMIZE_MEMORY
 
 /* Name of package */
-#cmakedefine PACKAGE
+#cmakedefine PACKAGE "@PACKAGE@"
 
 /* Define to the full name of this package. */
-#cmakedefine PACKAGE_NAME
+#cmakedefine PACKAGE_NAME "@PACKAGE_NAME@"
 
 /* Define to the full name and version of this package. */
-#cmakedefine PACKAGE_STRING
+#cmakedefine PACKAGE_STRING "@PACKAGE_STRING@"
 
 /* Define to the version of this package. */
-#cmakedefine PACKAGE_VERSION
+#cmakedefine PACKAGE_VERSION "@PACKAGE_VERSION@"
 
 /* version development string */
-#cmakedefine PACKAGE_VERSION_DEV
+#cmakedefine PACKAGE_VERSION_DEV "@PACKAGE_VERSION_DEV@"
 
 /* version extra number */
-#cmakedefine PACKAGE_VERSION_EXTRA
+#define PACKAGE_VERSION_EXTRA @PACKAGE_VERSION_EXTRA@
 
 /* version major number */
-#cmakedefine PACKAGE_VERSION_MAJOR
+#define PACKAGE_VERSION_MAJOR @PACKAGE_VERSION_MAJOR@
 
 /* version minor number */
-#cmakedefine PACKAGE_VERSION_MINOR
+#define PACKAGE_VERSION_MINOR @PACKAGE_VERSION_MINOR@
 
 /* version revision number */
-#cmakedefine PACKAGE_VERSION_REVISION
+#define PACKAGE_VERSION_REVISION @PACKAGE_VERSION_REVISION@
 
 /* Enable GNU extensions on systems that have them.  */
 #ifndef _GNU_SOURCE
@@ -510,19 +510,19 @@
 #endif
 
 /* Version number of package */
-#cmakedefine VERSION
+#cmakedefine VERSION "@VERSION@"
 
 /* Simple version string */
-#cmakedefine VERSION_MESSAGE
+#cmakedefine VERSION_MESSAGE "@VERSION_MESSAGE@"
 
 /* compiler */
-#cmakedefine VLC_COMPILER
+#cmakedefine VLC_COMPILER "@VLC_COMPILER@"
 
 /* user who ran configure */
-#cmakedefine VLC_COMPILE_BY
+#cmakedefine VLC_COMPILE_BY "@VLC_COMPILE_BY@"
 
 /* host which ran configure */
-#cmakedefine VLC_COMPILE_HOST
+#cmakedefine VLC_COMPILE_HOST "@VLC_COMPILE_HOST@"
 
 #ifdef _WIN32
 
@@ -554,12 +554,12 @@
 #cmakedefine _FILE_OFFSET_BITS
 
 /* Alias fdatasync() to fsync() if missing. */
-#cmakedefine fdatasync
+#cmakedefine fdatasync @fdatasync@
 
 /* Define to the equivalent of the C99 'restrict' keyword, or to
    nothing if this is not supported.  Do not define if restrict is
    supported only directly.  */
-#cmakedefine restrict
+#define restrict @DEF_restrict@
 
 /* Define to `sockaddr' if <sys/socket.h> does not define. */
 #cmakedefine sockaddr_storage
@@ -568,8 +568,8 @@
 #cmakedefine ss_family
 
 /* Define to `ptrdiff_t' if <sys/types.h> does not define. */
-#cmakedefine ssize_t
-#cmakedefine SSIZE_MAX
+#cmakedefine ssize_t @ssize_t@
+#cmakedefine SSIZE_MAX @SSIZE_MAX@
 
 #include <vlc_fixups.h>
 

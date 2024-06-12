@@ -136,7 +136,8 @@ VLC_ENTRY_FUNC(vlc_entry__demux_vobsub);
 VLC_ENTRY_FUNC(vlc_entry__demux_voc);
 VLC_ENTRY_FUNC(vlc_entry__demux_wav);
 VLC_ENTRY_FUNC(vlc_entry__demux_xa);
-VLC_ENTRY_FUNC(vlc_entry__demux_ytdl);
+// VLC_ENTRY_FUNC(vlc_entry__demux_ytdl); if (NOT WIN32 AND NOT ANDROID AND NOT EMSCRIPTEN)
+
 VLC_ENTRY_FUNC(vlc_entry__keystore_file);
 VLC_ENTRY_FUNC(vlc_entry__keystore_memory);
 VLC_ENTRY_FUNC(vlc_entry__logger_console);
@@ -149,9 +150,11 @@ VLC_ENTRY_FUNC(vlc_entry__misc_addons_vorepository);
 VLC_ENTRY_FUNC(vlc_entry__misc_audioscrobbler);
 VLC_ENTRY_FUNC(vlc_entry__misc_fingerprinter);
 VLC_ENTRY_FUNC(vlc_entry__misc_playlist_export);
+#if defined(__APPLE__)
 VLC_ENTRY_FUNC(vlc_entry__misc_securetransport);
+#endif
 VLC_ENTRY_FUNC(vlc_entry__misc_stats);
-VLC_ENTRY_FUNC(vlc_entry__misc_xml_libxml);
+// VLC_ENTRY_FUNC(vlc_entry__misc_xml_libxml); if(LIBXML2_FOUND)
 VLC_ENTRY_FUNC(vlc_entry__mux_asf);
 VLC_ENTRY_FUNC(vlc_entry__mux_avi);
 VLC_ENTRY_FUNC(vlc_entry__mux_dummy);
@@ -419,7 +422,7 @@ const void *vlc_static_modules[] = {
     // vlc_entry__codec_ttml_ttml,
     vlc_entry__codec_uleaddvaudio,
     // vlc_entry__codec_webvtt_webvtt,
-    vlc_entry__control_cli_cli,
+    // vlc_entry__control_cli_cli,
     vlc_entry__control_dummy,
     vlc_entry__control_gestures,
     vlc_entry__control_hotkeys,
@@ -462,22 +465,24 @@ const void *vlc_static_modules[] = {
     vlc_entry__demux_voc,
     vlc_entry__demux_wav,
     vlc_entry__demux_xa,
-    vlc_entry__demux_ytdl,
+    // vlc_entry__demux_ytdl, if (NOT WIN32 AND NOT ANDROID AND NOT EMSCRIPTEN)
     vlc_entry__keystore_file,
     vlc_entry__keystore_memory,
     vlc_entry__logger_console,
     vlc_entry__logger_file,
     vlc_entry__logger_json,
-    vlc_entry__logger_syslog,
+    // vlc_entry__logger_syslog, if (HAVE_SYSLOG)
     vlc_entry__meta_engine_folder,
     vlc_entry__misc_addons_fsstorage,
     vlc_entry__misc_addons_vorepository,
     vlc_entry__misc_audioscrobbler,
     vlc_entry__misc_fingerprinter,
     vlc_entry__misc_playlist_export,
+#if defined(__APPLE__)
     vlc_entry__misc_securetransport,
+#endif
     vlc_entry__misc_stats,
-    vlc_entry__misc_xml_libxml,
+    // vlc_entry__misc_xml_libxml, if(LIBXML2_FOUND)
     vlc_entry__mux_asf,
     vlc_entry__mux_avi,
     vlc_entry__mux_dummy,
@@ -500,7 +505,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__packetizer_mpegvideo,
     vlc_entry__packetizer_vc1,
     vlc_entry__services_discovery_podcast,
-    vlc_entry__services_discovery_sap,
+    // vlc_entry__services_discovery_sap,
     vlc_entry__spu_audiobargraph_v,
     vlc_entry__spu_dynamicoverlay_dynamicoverlay,
     vlc_entry__spu_logo,
@@ -510,9 +515,9 @@ const void *vlc_static_modules[] = {
     vlc_entry__spu_subsdelay,
     vlc_entry__stream_filter_adf,
     vlc_entry__stream_filter_cache_read,
-    vlc_entry__stream_filter_decomp,
+    // vlc_entry__stream_filter_decomp,
     vlc_entry__stream_filter_hds_hds,
-    vlc_entry__stream_filter_inflate,
+    // vlc_entry__stream_filter_inflate, if (HAVE_ZLIB)
     vlc_entry__stream_filter_prefetch,
     vlc_entry__stream_filter_record,
     vlc_entry__stream_filter_skiptags,
@@ -539,9 +544,9 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_chroma_grey_yuv,
     vlc_entry__video_chroma_i420_nv12,
     vlc_entry__video_chroma_i420_rgb,
-    vlc_entry__video_chroma_i420_yuy2,
+    // vlc_entry__video_chroma_i420_yuy2,
     vlc_entry__video_chroma_i422_i420,
-    vlc_entry__video_chroma_i422_yuy2,
+    // vlc_entry__video_chroma_i422_yuy2,
     vlc_entry__video_chroma_orient,
     vlc_entry__video_chroma_rv32,
     vlc_entry__video_chroma_yuvp,
@@ -559,7 +564,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_filter_colorthres,
     vlc_entry__video_filter_croppadd,
     vlc_entry__video_filter_deinterlace_deinterlace,
-    vlc_entry__video_filter_deinterlace_glblend,
+    // vlc_entry__video_filter_deinterlace_glblend,
     vlc_entry__video_filter_edgedetection,
     vlc_entry__video_filter_erase,
     vlc_entry__video_filter_extract,
@@ -577,7 +582,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_filter_motionblur,
     vlc_entry__video_filter_motiondetect,
     vlc_entry__video_filter_oldmovie,
-    vlc_entry__video_filter_opengl,
+    // vlc_entry__video_filter_opengl,
     vlc_entry__video_filter_posterize,
     vlc_entry__video_filter_psychedelic,
     vlc_entry__video_filter_puzzle_puzzle,
@@ -591,9 +596,9 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_filter_vhs,
     vlc_entry__video_filter_wave,
     vlc_entry__video_output_flaschen,
-    vlc_entry__video_output_opengl_display,
-    vlc_entry__video_output_opengl_filter_draw,
-    vlc_entry__video_output_opengl_filter_mock,
+    // vlc_entry__video_output_opengl_display,
+    // vlc_entry__video_output_opengl_filter_draw,
+    // vlc_entry__video_output_opengl_filter_mock,
     vlc_entry__video_output_splitter,
     vlc_entry__video_output_vdummy,
     vlc_entry__video_output_vgl,
@@ -603,7 +608,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__video_output_yuv,
     vlc_entry__video_splitter_clone,
     vlc_entry__video_splitter_wall,
-    vlc_entry__visualization_visual_visual,
+    // vlc_entry__visualization_visual_visual,
 
  /* Arch ARM64 modules */
 #if defined(__arm64__) || defined(__aarch64__)
