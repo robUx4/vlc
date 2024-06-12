@@ -125,12 +125,10 @@ include(CheckIncludeFile)
 # config.h file
 # -----------------------------------------------------------------------------
 
-if(APPLE)
-    configure_file(
-        ${CMAKE_CURRENT_SOURCE_DIR}/apple-config.h.in
-        ${DERIVED_SOURCES_DIR}/config.h
-    )
-endif()
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/config.h.cmake.in
+    ${DERIVED_SOURCES_DIR}/config.h
+)
 
 # -----------------------------------------------------------------------------
 # include
