@@ -32,7 +32,9 @@
 #ifdef HAVE_SYS_SOCKET_H
 #include <sys/socket.h>
 #endif
+#ifdef HAVE_POLL_H
 #include <poll.h>
+#endif
 
 #include "../../libvlc/test.h"
 
@@ -43,6 +45,10 @@
 #include "../../../lib/libvlc_internal.h"
 
 #include <vlc/vlc.h>
+
+#if defined(PF_UNIX) && !defined(PF_LOCAL)
+#    define PF_LOCAL PF_UNIX
+#endif
 
 static vlc_tls_server_t *server_creds;
 static vlc_tls_client_t *client_creds;
@@ -220,6 +226,7 @@ int main(void)
     tls = securepair(&th, alpn, alpn, NULL);
     assert(tls != NULL);
 
+#ifndef _WIN32 // no rand_r
     /* Do a lot of I/O, test congestion handling */
     static unsigned char data[16184];
     size_t bytes = 0;
@@ -252,6 +259,7 @@ int main(void)
         assert(c == (unsigned char)buf[0]);
         bytes--;
     }
+#endif
 
     vlc_tls_Close(tls);
     vlc_join(th, NULL);

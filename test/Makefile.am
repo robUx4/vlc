@@ -158,7 +158,7 @@ test_libvlc_core_LDADD = $(LIBVLC)
 test_libvlc_equalizer_SOURCES = libvlc/equalizer.c
 test_libvlc_equalizer_LDADD = $(LIBVLC)
 test_libvlc_media_SOURCES = libvlc/media.c
-test_libvlc_media_LDADD = $(LIBVLCCORE) $(LIBVLC)
+test_libvlc_media_LDADD = $(LIBVLCCORE) $(LIBVLC) ../compat/libcompat.la
 test_libvlc_media_callback_SOURCES = libvlc/media_callback.c
 test_libvlc_media_callback_LDADD = $(LIBVLCCORE) $(LIBVLC)
 test_libvlc_media_thumbnail_argb_SOURCES = libvlc/media_thumbnail.c
@@ -342,7 +342,7 @@ test_modules_packetizer_mpegvideo_LDADD = $(LIBVLCCORE) $(LIBVLC)
 test_modules_keystore_SOURCES = modules/keystore/test.c
 test_modules_keystore_LDADD = $(LIBVLCCORE) $(LIBVLC)
 test_modules_tls_SOURCES = modules/misc/tls.c
-test_modules_tls_LDADD = $(LIBVLCCORE) $(LIBVLC)
+test_modules_tls_LDADD = $(LIBVLCCORE) $(LIBVLC) ../compat/libcompat.la
 test_modules_demux_libmp4_LDADD = $(LIBVLCCORE) $(LIBVLC) $(LIBM) $(LIBZ)
 test_modules_demux_libmp4_SOURCES = modules/demux/libmp4.c \
 				../modules/demux/mp4/libmp4.c \

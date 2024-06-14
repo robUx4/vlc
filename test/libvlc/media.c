@@ -452,7 +452,9 @@ int main(int i_argc, char *ppsz_argv[])
     char *psz_test_arg = i_argc > 1 ? ppsz_argv[1] : NULL;
     if (psz_test_arg != NULL)
     {
+#ifndef _WIN32
         alarm(0);
+#endif
         const char *psz_test_url;
         const char *psz_test_path;
         if (strstr(psz_test_arg, "://") != NULL)

@@ -34,7 +34,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#ifndef TEST_NET
+#if !defined(TEST_NET) && !defined(_WIN32) // no rand_r
 #define RAND_FILE_SIZE (1024 * 1024)
 #else
 #define HTTP_URL "http://streams.videolan.org/streams/ogm/MJPEG.ogm"
@@ -58,7 +58,7 @@ struct reader
     int         (*pf_seek)( struct reader *, uint64_t );
 };
 
-#ifndef TEST_NET
+#if !defined(TEST_NET) && !defined(_WIN32) // no rand_r
 static uint64_t
 libc_getsize( struct reader *p_reader )
 {
@@ -342,7 +342,7 @@ test( struct reader **pp_readers, unsigned int i_readers, const char *psz_md5 )
     PEEK_AT( 0, 46 );
 }
 
-#ifndef TEST_NET
+#if !defined(TEST_NET) && !defined(_WIN32) // no rand_r
 static void
 fill_rand( int i_fd, size_t i_size )
 {
@@ -375,7 +375,7 @@ main( void )
 
     test_init();
 
-#ifndef TEST_NET
+#if !defined(TEST_NET) && !defined(_WIN32) // no rand_r
     char psz_tmp_path[] = "/tmp/libvlc_XXXXXX";
     char *psz_url;
     int i_tmp_fd;
@@ -399,7 +399,9 @@ main( void )
 #else
 
     test_log( "Testing http url with stream...\n" );
+#ifndef _WIN32
     alarm( 0 );
+#endif
     if( !( pp_readers[0] = stream_open( HTTP_URL ) ) )
     {
         test_log( "WARNING: can't test http url" );

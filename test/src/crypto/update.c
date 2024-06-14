@@ -27,6 +27,40 @@
 #include <vlc_common.h>
 #include "../src/misc/update_crypto.c"
 
+#ifdef USE_BCRYPT_CRYPTO
+#define GCRY_PK_RSA   1
+#define GCRY_PK_DSA  17
+
+#define GCRY_MD_MD5     1
+#define GCRY_MD_SHA1    2
+#define GCRY_MD_SHA256  8
+#define GCRY_MD_SHA384  9
+#define GCRY_MD_SHA512  10
+
+static const char *gcry_md_algo_name(int hash_algo)
+{
+    switch(hash_algo)
+    {
+        case GCRY_MD_MD5:    return "MD5";
+        case GCRY_MD_SHA1:   return "SHA1";
+        case GCRY_MD_SHA256: return "SHA256";
+        case GCRY_MD_SHA384: return "SHA384";
+        case GCRY_MD_SHA512: return "SHA512";
+        default:             return NULL;
+    }
+}
+
+static const char *gcry_pk_algo_name(int key_algo)
+{
+    switch(key_algo)
+    {
+        case GCRY_PK_RSA:    return "RSA";
+        case GCRY_PK_DSA:    return "DSA";
+        default:             return NULL;
+    }
+}
+#endif
+
 const char vlc_module_name[] = "test_src_crypto_update";
 
 static const uint8_t key_longid[] = {

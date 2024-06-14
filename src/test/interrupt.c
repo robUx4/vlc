@@ -136,6 +136,7 @@ static void *test_thread_cleanup(void *data)
     return NULL;
 }
 
+#ifndef _WIN32
 static void *test_thread_cancel(void *data)
 {
     vlc_interrupt_t *ctx = data;
@@ -151,6 +152,7 @@ static void *test_thread_cancel(void *data)
 
     vlc_assert_unreachable();
 }
+#endif // _WIN32
 
 static void unreachable_callback(void *data)
 {
@@ -163,6 +165,9 @@ int main (void)
     vlc_interrupt_t *ctx;
     vlc_thread_t th;
 
+#ifdef _WIN32
+    return 77;
+#else
     alarm(2);
 
     ctx = vlc_interrupt_create();
@@ -208,4 +213,5 @@ int main (void)
     vlc_close(fds[1]);
     vlc_close(fds[0]);
     return 0;
+#endif
 }

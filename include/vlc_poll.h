@@ -38,6 +38,11 @@
  */
 
 #if defined (_WIN32)
+#ifndef HAVE_POLL
+struct pollfd;
+int poll (struct pollfd *, unsigned, int);
+#endif
+
 static inline int vlc_poll(struct pollfd *fds, unsigned nfds, int timeout)
 {
     int val;

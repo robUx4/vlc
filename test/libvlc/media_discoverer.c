@@ -108,7 +108,9 @@ main(int i_argc, char *ppsz_argv[])
     if (psz_test_name != NULL)
     {
         /* Test a specific service discovery from command line */
+#ifndef _WIN32
         alarm(0);
+#endif
         test_discoverer(p_vlc, psz_test_name, true);
         libvlc_release(p_vlc);
         return 0;

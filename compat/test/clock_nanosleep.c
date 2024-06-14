@@ -80,6 +80,7 @@ int main(void)
         VLC_TEST(CLOCK_REALTIME,  TIMER_ABSTIME, &ts, 0, 0);
     }
 
+#ifndef _WIN32
     // Valid timespec (wait for nearly one second each)
     {
         alarm(3);
@@ -101,7 +102,7 @@ int main(void)
         clock_gettime(CLOCK_MONOTONIC, &ts_now);
         assert(ts.tv_sec <= ts_now.tv_sec);
     }
-
+#endif
     // Absolute realtime clock in the past
     {
         alarm(1);

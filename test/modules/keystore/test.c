@@ -303,9 +303,10 @@ main(int i_argc, char *ppsz_argv[])
 
     /* If b_test_all is true, this test could pollute the developer´s keystores */
     bool b_test_all = i_argc > 1 && strcmp(ppsz_argv[1], "-a") == 0;
-
+#ifndef _WIN32
     if (!b_test_all)
         alarm(3);
+#endif
 
     /* Create a dummy libvlc to initialize module bank, needed by module_exists */
     libvlc_instance_t *p_libvlc = libvlc_new(0, NULL);

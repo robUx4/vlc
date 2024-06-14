@@ -108,6 +108,9 @@ static int cleanup_tmpdir(const char *dirpath, const struct stat *sb,
 
 int main(void)
 {
+#ifdef _WIN32
+    return 77; // no setenv / mkdtemp
+#else
     char template[] = "/tmp/vlc.test." MODULE_STRING ".XXXXXX";
     const char *tempdir = mkdtemp(template);
     if (tempdir == NULL)
@@ -135,4 +138,5 @@ int main(void)
     /* Remove temporary directory */
     nftw(tempdir, cleanup_tmpdir, FOPEN_MAX, FTW_DEPTH | FTW_MOUNT | FTW_PHYS);
     return exitcode;
+#endif
 }

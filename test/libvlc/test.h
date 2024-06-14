@@ -65,14 +65,17 @@ static const char test_default_sample[] = "mock://";
 
 static inline void test_setup(void)
 {
+#ifndef _WIN32
     setenv("VLC_PLUGIN_PATH", TOP_BUILDDIR"/modules", 1);
     setenv("VLC_LIB_PATH", TOP_BUILDDIR"/modules", 1);
+#endif
 }
 
 static inline void test_init (void)
 {
     (void)test_default_sample; /* This one may not be used */
 
+#ifndef _WIN32
     /* Make sure "make check" does not get stuck */
     /* Timeout of 10secs by default */
     unsigned alarm_timeout = 10;
@@ -89,6 +92,7 @@ static inline void test_init (void)
     }
     if (alarm_timeout != 0)
         alarm (alarm_timeout);
+#endif
 
     test_setup();
 }

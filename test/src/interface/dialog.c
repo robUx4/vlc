@@ -283,8 +283,10 @@ int
 main(int i_argc, char *ppsz_argv[])
 {
     bool b_test_all = i_argc > 1 && strcmp(ppsz_argv[1], "-a") == 0;
+#ifndef _WIN32
     if (b_test_all)
         setenv("VLC_TEST_TIMEOUT", "0", 1);
+#endif
 
     test_init();
 

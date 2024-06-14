@@ -60,6 +60,9 @@ static int OnLuaEventTriggered(vlc_object_t *obj, const char *name,
 
 static int OpenIntf(vlc_object_t *root)
 {
+#ifdef _WIN32
+    return 77; // no setenv
+#else
     vlc_object_t *libvlc = (vlc_object_t*)vlc_object_instance(root);
     var_Create(libvlc, "test-lua-activate", VLC_VAR_STRING | VLC_VAR_ISCOMMAND);
     var_Create(libvlc, "test-lua-deactivate", VLC_VAR_STRING | VLC_VAR_ISCOMMAND);
@@ -119,6 +122,7 @@ static int OpenIntf(vlc_object_t *root)
 end:
     vlc_object_delete(mgr);
     return VLC_SUCCESS;
+#endif
 }
 
 /** Inject the mocked modules as a static plugin: **/

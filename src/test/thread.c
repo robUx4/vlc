@@ -99,6 +99,7 @@ static void test__thread_create(void)
 }
 
 
+#ifndef _WIN32
 /*
  * Test simple thread cancellation
  */
@@ -117,6 +118,7 @@ static void test__thread_cancelation(void)
     TEST_THREAD_CLONE_MAGIC(&th, thread_func_loop);
     TEST_THREAD_CANCEL_JOIN(th);
 }
+#endif
 
 
 /*
@@ -361,10 +363,14 @@ static void test__vlc_tick_sleep(void)
  */
 int main(void)
 {
+#ifndef _WIN32
     alarm(4);
+#endif
 
     test__thread_create();
+#ifndef _WIN32
     test__thread_cancelation();
+#endif
     test__thread_cancelation_with_cleanup();
     test__cond_wait();
     test__cond_wait_timeout();
