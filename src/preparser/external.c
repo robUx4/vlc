@@ -98,7 +98,7 @@ struct preparser_sys {
     vlc_object_t *parent;
 
     /* shared data */
-    atomic_size_t current_id; 
+    atomic_size_t current_id;
 
     /* process pool for the preparser */
     struct preparser_process_pool *pool_preparser;
@@ -678,7 +678,7 @@ preparser_pool_Run(void *data)
         thread->process_running = false;
         while (preparser_pool_SpawnProcess(thread) != VLC_SUCCESS) {
             vlc_mutex_unlock(&thread->owner->lock);
-            sleep(1);
+            vlc_tick_sleep( VLC_TICK_FROM_SEC(1) );
             vlc_mutex_lock(&thread->owner->lock);
             if (thread->owner->closing) {
                 goto end;
