@@ -40,7 +40,6 @@
 #include "dtv.h"
 #undef DEBUG_MONIKER_NAME
 
-#if defined(__MINGW64_VERSION_MAJOR)
 DEFINE_GUID(CLSID_DigitalCableNetworkType,
     0x143827AB,0xF77B,0x498d,0x81,0xCA,0x5A,0x00,0x7A,0xEC,0x28,0xBF);
 
@@ -58,7 +57,6 @@ DEFINE_GUID(KSDATAFORMAT_SUBTYPE_BDA_MPEG2_TRANSPORT,
 extern "C" {
     extern const CLSID CLSID_SampleGrabber; // found in strmiids
 };
-#endif
 #endif
 
 using Microsoft::WRL::ComPtr;
