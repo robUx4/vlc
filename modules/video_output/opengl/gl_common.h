@@ -43,9 +43,20 @@
 #  ifdef HAVE_GL_WGLEW_H
 #   include <windows.h>
 #   include <GL/glew.h>
+#  elif defined(_WIN32)
+#   include <GL/gl.h>
+#   include <GL/glext.h>
 #  endif
 #  include <GL/gl.h>
 # endif
+#endif
+
+#if defined(_WIN32) && !defined(HAVE_GL_WGLEW_H)
+#ifdef _WIN64
+typedef signed   long long int GLsizeiptr;
+#else
+typedef signed   long  int     GLsizeiptr;
+#endif
 #endif
 
 #define VLCGL_PICTURE_MAX 128
