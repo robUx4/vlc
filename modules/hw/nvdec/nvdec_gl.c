@@ -37,7 +37,7 @@
 #include "../../video_output/opengl/interop.h"
 
 // glew.h conflicts with glext.h, but also makes glext.h unnecessary.
-#ifndef __GLEW_H__
+#ifndef __GLEW_H__ // TODO use glext.h
 #  include <GL/glext.h>
 #endif
 

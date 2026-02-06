@@ -25,7 +25,6 @@
 #include "../video_output/opengl/gl_api.h"
 #include "../video_output/opengl/gl_common.h"
 #include "../video_output/opengl/interop.h"
-#include <GL/glew.h>
 #include <GL/wglew.h>
 
 #define BUFFER_COUNT 4
