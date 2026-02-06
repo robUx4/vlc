@@ -426,7 +426,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__control_dummy,
     vlc_entry__control_gestures,
     vlc_entry__control_hotkeys,
-    vlc_entry__core,
+    // vlc_entry__core,
     vlc_entry__demux_adaptive_adaptive,
     vlc_entry__demux_aiff,
     vlc_entry__demux_asf_asf,
@@ -476,7 +476,7 @@ const void *vlc_static_modules[] = {
     vlc_entry__misc_addons_fsstorage,
     vlc_entry__misc_addons_vorepository,
     vlc_entry__misc_audioscrobbler,
-    vlc_entry__misc_fingerprinter,
+    // vlc_entry__misc_fingerprinter,  if(BISON_FOUND AND FLEX_FOUND)
     vlc_entry__misc_playlist_export,
 #if defined(__APPLE__)
     vlc_entry__misc_securetransport,

@@ -894,6 +894,7 @@ if(APPLE)
 endif()
 if(WIN32)
     list(APPEND vlccore_SOURCES
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/win32/dirs-common.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/win32/error.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/win32/filesystem.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/win32/netconf.c
@@ -2617,9 +2618,6 @@ modules/misc/playlist/m3u.c
 modules/misc/playlist/xspf.c
 # modules/misc/securetransport.c
 # modules/misc/stats.c
-modules/misc/webservices/acoustid.c
-# modules/misc/webservices/json.c
-# FIXME JSON parser statically linked modules/misc/webservices/musicbrainz.c
 # modules/misc/xml/libxml.c
 modules/mux/asf.c
 modules/mux/avi.c
@@ -2989,6 +2987,11 @@ list(APPEND vlcmodules_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/subsvtt.c
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/codec/webvtt/webvtt.c
     ${CMAKE_CURRENT_SOURCE_DIR}/modules/demux/webvtt.c
+
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/misc/webservices/acoustid.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/misc/webservices/json.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/misc/webservices/musicbrainz.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/modules/misc/fingerprinter.c
 )
 endif()
 
@@ -3152,7 +3155,6 @@ modules/logger/file.c
 modules/logger/json.c
 modules/meta_engine/folder.c
 modules/misc/audioscrobbler.c
-modules/misc/fingerprinter.c
 modules/misc/stats.c
 modules/packetizer/a52.c
 modules/packetizer/av1.c
@@ -3629,7 +3631,15 @@ add_library(libvlc
     ${libvlc_PRIVATE_HEADERS}
     ${PUBLIC_HEADERS}
     ${pluginsinclude_PUBLIC_HEADERS}
+    ${DERIVED_SOURCES_DIR}/revision.c
 )
+
+if(XCODE)
+    # Needed for Xcode multi-platform builds
+    list(APPEND libvlc_PRIVATE_LIBRARIES -lvlccompat)
+else()
+    list(APPEND libvlc_PRIVATE_LIBRARIES VLC::vlccompat)
+endif()
 
 target_include_directories(libvlc PRIVATE lib)
 if(NOT HAVE_STDBIT_H)
@@ -3644,7 +3654,8 @@ if(APPLE)
 endif()
 
 set(libvlc_PUBLIC_LIBRARIES VLC::vlcmodules)
-target_link_libraries(libvlc PUBLIC ${libvlc_PUBLIC_LIBRARIES})
+target_link_libraries(libvlc PUBLIC ${libvlc_PUBLIC_LIBRARIES}
+                             PRIVATE ${libvlc_PRIVATE_LIBRARIES})
 
 set_target_properties(libvlc PROPERTIES
     PREFIX ""
