@@ -1332,7 +1332,7 @@ modules/gui/macosx/library/audio-library/VLCLibraryAlbumTracksTableViewDelegate.
 modules/gui/macosx/library/audio-library/VLCLibraryAllAudioGroupsMediaLibraryItem.h
 modules/gui/macosx/library/audio-library/VLCLibraryAudioDataSource.h
 modules/gui/macosx/library/audio-library/VLCLibraryAudioGroupDataSource.h
-modules/gui/macosx/library/audio-library/VLCLibraryAudioGroupHeaderView.h
+# modules/gui/macosx/library/audio-library/VLCLibraryAudioGroupHeaderView.h
 modules/gui/macosx/library/audio-library/VLCLibraryAudioGroupTableViewDelegate.h
 modules/gui/macosx/library/audio-library/VLCLibraryAudioTableViewDelegate.h
 modules/gui/macosx/library/audio-library/VLCLibraryAudioViewController.h
