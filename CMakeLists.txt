@@ -499,41 +499,7 @@ set(VERSION_MESSAGE "${PACKAGE_VERSION} ${VLC_CODENAME}")
 message(STATUS "VLC revision: ${PACKAGE_VERSION}")
 message(STATUS "VLC message: ${VERSION_MESSAGE}")
 
-# -----------------------------------------------------------------------------
-# config.h file
-# -----------------------------------------------------------------------------
-
-configure_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/config.h.cmake.in
-    ${DERIVED_SOURCES_DIR}/config.h
-)
-
-set(VCS_TAG "${PACKAGE_VERSION}")
-configure_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/revision.c.in
-    ${DERIVED_SOURCES_DIR}/revision.c
-)
-
-#### Generate `vlc_about.h`
-add_custom_command(
-    OUTPUT ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMAND ./buildsystem/gen-vlc-about.py
-        ${CMAKE_CURRENT_SOURCE_DIR}/COPYING ${CMAKE_CURRENT_SOURCE_DIR}/THANKS ${CMAKE_CURRENT_SOURCE_DIR}/AUTHORS
-        ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h
-    VERBATIM
-)
-add_custom_target(gen_vlc_about_h DEPENDS ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h)
-
-#### Generate `fourcc_tables.h`
-add_executable(fourcc_gen src/misc/fourcc_gen.c src/misc/fourcc_list.h include/vlc_fourcc.h)
-target_include_directories(fourcc_gen PRIVATE src)
-add_custom_command(
-    OUTPUT ${DERIVED_SOURCES_DIR}/fourcc_tables.h
-    COMMAND fourcc_gen > ${DERIVED_SOURCES_DIR}/fourcc_tables.h
-    DEPENDS fourcc_gen
-)
-add_custom_target(fourcc_tables_h DEPENDS ${DERIVED_SOURCES_DIR}/fourcc_tables.h)
+set(HAVE_VLC_PROCESS_SPAWN FALSE)
 
 set(vlccore_PRIVATE_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/libvlc.h
@@ -872,6 +838,7 @@ if(LINUX AND NOT ANDROID)
     check_symbol_exists(getaddrinfo_a "netdb.h" HAVE_LIBANL)
     unset(CMAKE_REQUIRED_LIBRARIES)
 
+    set(HAVE_VLC_PROCESS_SPAWN TRUE)
     if(HAVE_LIBANL)
         list(APPEND vlccore_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/src/linux/getaddrinfo.c
@@ -884,6 +851,7 @@ if(LINUX AND NOT ANDROID)
 endif()
 
 if(APPLE)
+    set(HAVE_VLC_PROCESS_SPAWN TRUE)
     list(APPEND vlccore_SOURCES
      ${CMAKE_CURRENT_SOURCE_DIR}/src/darwin/dirs.m
      ${CMAKE_CURRENT_SOURCE_DIR}/src/darwin/error.c
@@ -893,6 +861,7 @@ if(APPLE)
     )
 endif()
 if(WIN32)
+    set(HAVE_VLC_PROCESS_SPAWN TRUE)
     list(APPEND vlccore_SOURCES
      ${CMAKE_CURRENT_SOURCE_DIR}/src/win32/dirs-common.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/win32/error.c
@@ -3591,6 +3560,42 @@ if(XCODE)
 endif()
 
 add_library(VLC::vlcmodules ALIAS vlcmodules)
+
+# -----------------------------------------------------------------------------
+# config.h file
+# -----------------------------------------------------------------------------
+
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/config.h.cmake.in
+    ${DERIVED_SOURCES_DIR}/config.h
+)
+
+set(VCS_TAG "${PACKAGE_VERSION}")
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/revision.c.in
+    ${DERIVED_SOURCES_DIR}/revision.c
+)
+
+#### Generate `vlc_about.h`
+add_custom_command(
+    OUTPUT ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMAND ./buildsystem/gen-vlc-about.py
+        ${CMAKE_CURRENT_SOURCE_DIR}/COPYING ${CMAKE_CURRENT_SOURCE_DIR}/THANKS ${CMAKE_CURRENT_SOURCE_DIR}/AUTHORS
+        ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h
+    VERBATIM
+)
+add_custom_target(gen_vlc_about_h DEPENDS ${CMAKE_BINARY_DIR}/vlc/include/vlc_about.h)
+
+#### Generate `fourcc_tables.h`
+add_executable(fourcc_gen src/misc/fourcc_gen.c src/misc/fourcc_list.h include/vlc_fourcc.h)
+target_include_directories(fourcc_gen PRIVATE src)
+add_custom_command(
+    OUTPUT ${DERIVED_SOURCES_DIR}/fourcc_tables.h
+    COMMAND fourcc_gen > ${DERIVED_SOURCES_DIR}/fourcc_tables.h
+    DEPENDS fourcc_gen
+)
+add_custom_target(fourcc_tables_h DEPENDS ${DERIVED_SOURCES_DIR}/fourcc_tables.h)
 
 # -----------------------------------------------------------------------------
 # lib ==> libvlc

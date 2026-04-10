@@ -414,6 +414,9 @@
 /* Define to 1 if you have the `vasprintf' function. */
 #cmakedefine HAVE_VASPRINTF
 
+/* Define to 1 if vlc_process_Spawn() is usable. */
+#cmakedefine01 HAVE_VLC_PROCESS_SPAWN
+
 /* Define to 1 if you have the `vmsplice' function. */
 #cmakedefine HAVE_VMSPLICE
 
